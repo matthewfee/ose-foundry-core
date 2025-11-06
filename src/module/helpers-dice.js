@@ -1,7 +1,7 @@
 /**
- * @file Helpful methods for dealing with OSE-specific dice logic
+ * @file Helpful methods for dealing with LBB-specific dice logic
  */
-import OSE from "./config";
+import LBB from "./config";
 
 const OseDice = {
   async sendRoll({
@@ -13,7 +13,7 @@ const OseDice = {
     form = null,
     chatMessage = true,
   } = {}) {
-    const template = `${OSE.systemPath()}/templates/chat/roll-result.html`;
+    const template = `${LBB.systemPath()}/templates/chat/roll-result.html`;
 
     const chatData = {
       user: game.user.id,
@@ -24,7 +24,7 @@ const OseDice = {
       title,
       flavor,
       data,
-      config: CONFIG.OSE,
+      config: CONFIG.LBB,
     };
 
     // Optionally include a situational bonus
@@ -56,36 +56,37 @@ const OseDice = {
 
     return new Promise((resolve) => {
       roll.render().then((r) => {
-        templateData.rollOSE = r;
-        foundry.applications.handlebars.renderTemplate(template, templateData).then((content) => {
-          chatData.content = content;
-          // Dice So Nice
-          if (game.dice3d) {
-            game.dice3d
-              .showForRoll(
-                roll,
-                game.user,
-                true,
-                chatData.whisper,
-                chatData.blind
-              )
-              .then(() => {
-                if (chatMessage !== false) ChatMessage.create(chatData);
-                resolve(roll);
-              });
-          } else {
-            chatData.sound = CONFIG.sounds.dice;
-            if (chatMessage !== false) ChatMessage.create(chatData);
-            resolve(roll);
-          }
-        });
+        templateData.rollLBB = r;
+        foundry.applications.handlebars
+          .renderTemplate(template, templateData)
+          .then((content) => {
+            chatData.content = content;
+            // Dice So Nice
+            if (game.dice3d) {
+              game.dice3d
+                .showForRoll(
+                  roll,
+                  game.user,
+                  true,
+                  chatData.whisper,
+                  chatData.blind
+                )
+                .then(() => {
+                  if (chatMessage !== false) ChatMessage.create(chatData);
+                  resolve(roll);
+                });
+            } else {
+              chatData.sound = CONFIG.sounds.dice;
+              if (chatMessage !== false) ChatMessage.create(chatData);
+              resolve(roll);
+            }
+          });
       });
     });
   },
 
   /**
    * Digesting results depending on type of roll
-   *
    * @param {object} data - Contains roll data, including what type of check
    * @param {object} roll - Evaluated Roll returned object
    * @returns {object} - Object containing the evaluated data // @todo DigestResult
@@ -171,7 +172,6 @@ const OseDice = {
 
   /**
    * Evaluates if a roll is successful for both THAC0 and Ascending AC
-   *
    * @param {object} roll - Evaluated roll data from a Roll
    * @param {number} thac0 - THAC0 value, or Hit Target when AscendingAC
    * @param {number} ac - AC Value, or Attack Bonus when AscendingAC
@@ -193,7 +193,6 @@ const OseDice = {
    * Digest the results of a target to reach, and an evaluated roll
    * to evaluate if it does hit or not. The function adds information
    * for generating chat card data too.
-   *
    * @param {object} data - Data with at least roll target data
    * @param {object} roll - Evaluation result from a Roll
    * @returns {object} - DigestResult
@@ -220,7 +219,7 @@ const OseDice = {
         result.victim == null
       ) {
         result.details = game.i18n.format(
-          "OSE.messages.AttackAscendingSuccess",
+          "LBB.messages.AttackAscendingSuccess",
           {
             result: roll.total,
           }
@@ -228,7 +227,7 @@ const OseDice = {
         result.isSuccess = true;
       } else {
         result.details = game.i18n.format(
-          "OSE.messages.AttackAscendingFailure",
+          "LBB.messages.AttackAscendingFailure",
           {
             bonus: result.target,
           }
@@ -241,13 +240,13 @@ const OseDice = {
     ) {
       // Show result in chat card
       const value = result.target - roll.total;
-      result.details = game.i18n.format("OSE.messages.AttackSuccess", {
+      result.details = game.i18n.format("LBB.messages.AttackSuccess", {
         result: value,
         bonus: result.target,
       });
       result.isSuccess = true;
     } else {
-      result.details = game.i18n.format("OSE.messages.AttackFailure", {
+      result.details = game.i18n.format("LBB.messages.AttackFailure", {
         bonus: result.target,
       });
       result.isFailure = true;
@@ -259,7 +258,6 @@ const OseDice = {
    * Puts together the information needed to roll a Roll and the
    * expectations on hitting a target. Also creates the chat card
    * containing the infromation about the evaluated roll.
-   *
    * @param {object} param0 - Object to evaluate
    * @param {Array<String || number>} param0.parts - Roll parts (e.g. ["1d20", "3", "0", "0"])
    * @param {object} param0.data - Object containing target data
@@ -291,7 +289,7 @@ const OseDice = {
       );
       return;
     }
-    const template = `${OSE.systemPath()}/templates/chat/roll-attack.html`;
+    const template = `${LBB.systemPath()}/templates/chat/roll-attack.html`;
     const chatData = {
       user: game.user.id,
       speaker,
@@ -302,7 +300,7 @@ const OseDice = {
       title,
       flavor,
       data,
-      config: CONFIG.OSE,
+      config: CONFIG.LBB,
     };
 
     // Optionally include a situational bonus
@@ -334,47 +332,49 @@ const OseDice = {
 
     return new Promise((resolve) => {
       roll.render().then((r) => {
-        templateData.rollOSE = r;
+        templateData.rollLBB = r;
         dmgRoll.render().then((dr) => {
           templateData.rollDamage = dr;
-          foundry.applications.handlebars.renderTemplate(template, templateData).then((content) => {
-            chatData.content = content;
-            // 2 Step Dice So Nice
-            if (game.dice3d) {
-              game.dice3d
-                .showForRoll(
-                  roll,
-                  game.user,
-                  true,
-                  chatData.whisper,
-                  chatData.blind
-                )
-                .then(() => {
-                  if (templateData.result.isSuccess) {
-                    templateData.result.dmg = dmgRoll.total;
-                    game.dice3d
-                      .showForRoll(
-                        dmgRoll,
-                        game.user,
-                        true,
-                        chatData.whisper,
-                        chatData.blind
-                      )
-                      .then(() => {
-                        ChatMessage.create(chatData);
-                        resolve(roll);
-                      });
-                  } else {
-                    ChatMessage.create(chatData);
-                    resolve(roll);
-                  }
-                });
-            } else {
-              chatData.sound = CONFIG.sounds.dice;
-              ChatMessage.create(chatData);
-              resolve(roll);
-            }
-          });
+          foundry.applications.handlebars
+            .renderTemplate(template, templateData)
+            .then((content) => {
+              chatData.content = content;
+              // 2 Step Dice So Nice
+              if (game.dice3d) {
+                game.dice3d
+                  .showForRoll(
+                    roll,
+                    game.user,
+                    true,
+                    chatData.whisper,
+                    chatData.blind
+                  )
+                  .then(() => {
+                    if (templateData.result.isSuccess) {
+                      templateData.result.dmg = dmgRoll.total;
+                      game.dice3d
+                        .showForRoll(
+                          dmgRoll,
+                          game.user,
+                          true,
+                          chatData.whisper,
+                          chatData.blind
+                        )
+                        .then(() => {
+                          ChatMessage.create(chatData);
+                          resolve(roll);
+                        });
+                    } else {
+                      ChatMessage.create(chatData);
+                      resolve(roll);
+                    }
+                  });
+              } else {
+                chatData.sound = CONFIG.sounds.dice;
+                ChatMessage.create(chatData);
+                resolve(roll);
+              }
+            });
         });
       });
     });
@@ -390,7 +390,7 @@ const OseDice = {
     chatMessage = true,
   } = {}) {
     let rolled = false;
-    const template = `${OSE.systemPath()}/templates/chat/roll-dialog.html`;
+    const template = `${LBB.systemPath()}/templates/chat/roll-dialog.html`;
     const dialogData = {
       formula: parts.join(" "),
       data,
@@ -415,7 +415,7 @@ const OseDice = {
     const buttons = [
       {
         action: "ok",
-        label: game.i18n.localize("OSE.Roll"),
+        label: game.i18n.localize("LBB.Roll"),
         icon: "fas fa-dice-d20",
         callback: (event, button) => {
           rolled = true;
@@ -425,13 +425,13 @@ const OseDice = {
       },
       {
         action: "magic",
-        label: game.i18n.localize("OSE.saves.magic.short"),
+        label: game.i18n.localize("LBB.saves.magic.short"),
         icon: "fas fa-magic",
         callback: (event, button) => {
           rolled = true;
           rollData.form = button.form;
           rollData.parts.push(`${rollData.data.roll.magic}`);
-          rollData.title += ` ${game.i18n.localize("OSE.saves.magic.short")} (${
+          rollData.title += ` ${game.i18n.localize("LBB.saves.magic.short")} (${
             rollData.data.roll.magic
           })`;
           roll = OseDice.sendRoll(rollData);
@@ -440,7 +440,7 @@ const OseDice = {
       {
         action: "cancel",
         icon: "fas fa-times",
-        label: game.i18n.localize("OSE.Cancel"),
+        label: game.i18n.localize("LBB.Cancel"),
         callback: () => {},
       },
     ];
@@ -475,7 +475,7 @@ const OseDice = {
     flags = {},
   } = {}) {
     let rolled = false;
-    const template = `${OSE.systemPath()}/templates/chat/roll-dialog.html`;
+    const template = `${LBB.systemPath()}/templates/chat/roll-dialog.html`;
     const dialogData = {
       formula: parts.join(" "),
       data,
@@ -504,7 +504,7 @@ const OseDice = {
     const buttons = [
       {
         action: "ok",
-        label: game.i18n.localize("OSE.Roll"),
+        label: game.i18n.localize("LBB.Roll"),
         icon: "fas fa-dice-d20",
         callback: (event, button) => {
           rolled = true;
@@ -518,12 +518,15 @@ const OseDice = {
       {
         action: "cancel",
         icon: "fas fa-times",
-        label: game.i18n.localize("OSE.Cancel"),
+        label: game.i18n.localize("LBB.Cancel"),
         callback: () => {},
       },
     ];
 
-    const html = await foundry.applications.handlebars.renderTemplate(template, dialogData);
+    const html = await foundry.applications.handlebars.renderTemplate(
+      template,
+      dialogData
+    );
 
     // Create Dialog window
     return new Promise((resolve) => {

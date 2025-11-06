@@ -1,7 +1,7 @@
 /**
  * @file An application for managing the current party.
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseParty from "./party";
 import OsePartyXP from "./party-xp";
 
@@ -13,7 +13,7 @@ export default class OsePartySheet extends FormApplication {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["ose", "dialog", "party-sheet"],
-      template: `${OSE.systemPath()}/templates/apps/party-sheet.html`,
+      template: `${LBB.systemPath()}/templates/apps/party-sheet.html`,
       width: 280,
       height: 400,
       resizable: true,
@@ -40,18 +40,16 @@ export default class OsePartySheet extends FormApplication {
 
   /**
    * Add the Entity name into the window title
-   *
    * @type {string}
    */
   get title() {
-    return game.i18n.localize("OSE.dialog.partysheet");
+    return game.i18n.localize("LBB.dialog.partysheet");
   }
 
   /* -------------------------------------------- */
 
   /**
    * Construct and return the data object used to render the HTML template for this form application.
-   *
    * @returns {object}
    */
   getData() {
@@ -62,7 +60,7 @@ export default class OsePartySheet extends FormApplication {
     return {
       partyActors: OseParty.currentParty,
       // data: this.object,
-      config: CONFIG.OSE,
+      config: CONFIG.LBB,
       user: game.user,
       settings,
     };
@@ -118,7 +116,9 @@ export default class OsePartySheet extends FormApplication {
 
   _recursiveAddFolder(folder) {
     folder.contents.forEach((actor) => this._addActorToParty(actor));
-    folder.children.forEach((folder) => this._recursiveAddFolder(folder.folder));
+    folder.children.forEach((folder) =>
+      this._recursiveAddFolder(folder.folder)
+    );
   }
 
   async _onDropFolder(event, data) {

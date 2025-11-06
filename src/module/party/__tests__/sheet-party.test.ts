@@ -12,7 +12,7 @@ import {
 import OsePartySheet from "../party-sheet";
 
 export const key = "ose.party.sheet";
-export const options = { displayName: "OSE: Party: Sheet" };
+export const options = { displayName: "LBB: Party: Sheet" };
 
 const createMockActor = async (type: string, data: object = {}) =>
   createMockActorKey(type, data, key);
@@ -123,7 +123,9 @@ export default ({ describe, it, expect, assert, after }: QuenchMethods) => {
       await waitForInput();
       assert(actor?.getFlag(game.system.id, "party"));
       // eslint-disable-next-line no-underscore-dangle
-      const promisedRemoveAnswer = await partySheet._removeActorFromParty(actor);
+      const promisedRemoveAnswer = await partySheet._removeActorFromParty(
+        actor
+      );
       expect(promisedRemoveAnswer).is.undefined;
       await waitForInput();
       assert(!actor?.getFlag(game.system.id, "party"));

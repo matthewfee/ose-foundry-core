@@ -6,7 +6,7 @@ import { QuenchMethods } from "../../../e2e";
 import OseDataModelContainer from "../data-model-container";
 
 export const key = "ose.item.datamodel.container";
-export const options = { displayName: "OSE: Item: Data Model: Container" };
+export const options = { displayName: "LBB: Item: Data Model: Container" };
 
 export default ({ describe, it, expect }: QuenchMethods) => {
   describe("contents()", () => {
@@ -53,12 +53,12 @@ export default ({ describe, it, expect }: QuenchMethods) => {
     });
 
     it("Can create autoTags", () => {
-      container.tags = [{ value: CONFIG.OSE.tags.blunt }];
+      container.tags = [{ value: CONFIG.LBB.tags.blunt }];
       expect(container.tags.length).equal(1);
-      expect(container.autoTags[0].label).equal(CONFIG.OSE.tags.blunt);
+      expect(container.autoTags[0].label).equal(CONFIG.LBB.tags.blunt);
       expect(container.autoTags[0].icon).equal("fa-hammer-crash");
       expect(container.autoTags[0].image).equal(
-        `${CONFIG.OSE.assetsPath}/blunt.png`
+        `${CONFIG.LBB.assetsPath}/blunt.png`
       );
     });
   });

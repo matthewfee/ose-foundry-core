@@ -1,7 +1,7 @@
 /**
  * @file Extend the basic ActorSheet with some very simple modifications
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseCharacterCreator from "../dialog/character-creation";
 import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
@@ -10,13 +10,12 @@ import OseActorSheet from "./actor-sheet";
 export default class OseActorSheetCharacter extends OseActorSheet {
   /**
    * Extend and override the default options used by the 5e Actor Sheet
-   *
    * @returns {object} - The default options for this sheet.
    */
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["ose", "sheet", "actor", "character"],
-      template: `${OSE.systemPath()}/templates/actors/character-sheet.html`,
+      template: `${LBB.systemPath()}/templates/actors/character-sheet.html`,
       width: 450,
       height: 530,
       resizable: true,
@@ -33,7 +32,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
 
   /**
    * Organize and classify Owned Items for Character sheets
-   *
    * @param data
    * @private
    */
@@ -99,11 +97,11 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   }
 
   async _chooseLang() {
-    const choices = CONFIG.OSE.languages;
+    const choices = CONFIG.LBB.languages;
 
     const templateData = { choices };
     const dlg = await foundry.applications.handlebars.renderTemplate(
-      `${OSE.systemPath()}/templates/actors/dialogs/lang-create.html`,
+      `${LBB.systemPath()}/templates/actors/dialogs/lang-create.html`,
       templateData
     );
     // Create Dialog window
@@ -114,17 +112,19 @@ export default class OseActorSheetCharacter extends OseActorSheet {
         buttons: [
           {
             action: "ok",
-            label: game.i18n.localize("OSE.Ok"),
+            label: game.i18n.localize("LBB.Ok"),
             icon: "fas fa-check",
             default: true,
             callback: (event, button, html) => {
-              resolve(new foundry.applications.ux.FormDataExtended(button.form).object);
+              resolve(
+                new foundry.applications.ux.FormDataExtended(button.form).object
+              );
             },
           },
           {
             action: "cancel",
             icon: "fas fa-times",
-            label: game.i18n.localize("OSE.Cancel"),
+            label: game.i18n.localize("LBB.Cancel"),
             callback: () => {},
           },
         ],
@@ -136,7 +136,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     const data = this.actor.system;
     let update = data[table]; // V10 compatibility
     this._chooseLang().then((dialogInput) => {
-      const name = CONFIG.OSE.languages[dialogInput.choice];
+      const name = CONFIG.LBB.languages[dialogInput.choice];
       if (update.value) {
         update.value.push(name);
       } else {
@@ -178,7 +178,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   async _onShowItemTooltip(event) {
     const templateData = {};
     const dlg = await foundry.applications.handlebars.renderTemplate(
-      `${OSE.systemPath()}/templates/actors/partials/character-item-tooltip.html`,
+      `${LBB.systemPath()}/templates/actors/partials/character-item-tooltip.html`,
       templateData
     );
     document.querySelector(".game").append(dlg);
@@ -186,7 +186,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
 
   /**
    * Activate event listeners using the prepared sheet HTML
-   *
    * @param html - {HTML}   The prepared HTML object ready to be rendered into the DOM
    */
   activateListeners(html) {
@@ -246,7 +245,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
           equipped: !item.system.equipped,
         },
       });
-
     });
 
     html.find("a[data-action='generate-scores']").click((ev) => {

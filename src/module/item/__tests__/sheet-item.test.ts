@@ -6,7 +6,7 @@ import { QuenchMethods } from "../../../e2e";
 import { cleanUpWorldItems, createWorldTestItem } from "../../../e2e/testUtils";
 
 export const key = "ose.item.sheet";
-export const options = { displayName: "OSE: Item: Sheet" };
+export const options = { displayName: "LBB: Item: Sheet" };
 
 export default ({ describe, it, expect, after, assert }: QuenchMethods) => {
   after(() => {

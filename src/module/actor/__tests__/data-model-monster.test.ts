@@ -11,7 +11,7 @@ import {
 import OseDataModelMonster from "../data-model-monster";
 
 export const key = "ose.actor.datamodel.monster";
-export const options = { displayName: "OSE: Actor: Data Model: Monster" };
+export const options = { displayName: "LBB: Actor: Data Model: Monster" };
 
 const createMockActor = () => createMockActorKey("monster", {}, key);
 
@@ -327,7 +327,9 @@ export default ({
       ]);
       expect(actor?.items.contents.length).equal(3);
       const testContainer = actor?.items.getName("test container");
-      const testItemInContainer = actor?.items.getName("test item in container");
+      const testItemInContainer = actor?.items.getName(
+        "test item in container"
+      );
       const testItem = actor?.items.getName("test item");
       expect(testContainer).to.not.be.undefined;
       expect(testContainer?.name).equal("test container");

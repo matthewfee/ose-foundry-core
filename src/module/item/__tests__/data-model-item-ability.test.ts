@@ -5,9 +5,8 @@
 import { QuenchMethods } from "../../../e2e";
 import OseDataModelAbility from "../data-model-ability";
 
-
 export const key = "ose.item.datamodel.ability";
-export const options = { displayName: "OSE: Item: Data Model: Ability" };
+export const options = { displayName: "LBB: Item: Data Model: Ability" };
 
 export default ({ describe, it, expect }: QuenchMethods) => {
   describe("manualTags", () => {
@@ -66,7 +65,7 @@ export default ({ describe, it, expect }: QuenchMethods) => {
       expect(ability.autoTags.length).equal(3);
       expect(Object.keys(ability.autoTags[2]).length).equal(2);
       expect(ability.autoTags[2].label).equal(
-        game.i18n.localize("OSE.saves.death.long")
+        game.i18n.localize("LBB.saves.death.long")
       );
       expect(ability.autoTags[2].icon).equal("fa-skull");
     });
@@ -76,7 +75,7 @@ export default ({ describe, it, expect }: QuenchMethods) => {
       expect(ability.autoTags.length).equal(4);
       expect(Object.keys(ability.autoTags[3]).length).equal(2);
       expect(ability.autoTags[2].label).equal(
-        `${game.i18n.localize("OSE.items.Roll")} 1d20 + 1 =0`
+        `${game.i18n.localize("LBB.items.Roll")} 1d20 + 1 =0`
       );
     });
   });

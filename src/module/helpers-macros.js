@@ -10,7 +10,6 @@ import { rollTreasure } from "./helpers-treasure";
 /**
  * Create a Macro from an Item drop.
  * Get an existing item macro if one exists, otherwise create a new one.
- *
  * @param {object} data - The dropped data
  * @param {number} slot - The hotbar slot to use
  * @returns {Promise} - Promise of assigned macro or a notification
@@ -33,11 +32,11 @@ export async function createOseMacro(data, slot) {
   }
   if (data.type !== "Item")
     return ui.notifications.warn(
-      game.i18n.localize("OSE.warn.macrosNotAnItem")
+      game.i18n.localize("LBB.warn.macrosNotAnItem")
     );
   if (data.uuid.indexOf("Item.") <= 0)
     return ui.notifications.warn(
-      game.i18n.localize("OSE.warn.macrosOnlyForOwnedItems")
+      game.i18n.localize("LBB.warn.macrosOnlyForOwnedItems")
     );
   const { item } = data;
 
@@ -63,7 +62,6 @@ export async function createOseMacro(data, slot) {
 /**
  * Create a Macro from an Item drop.
  * Get an existing item macro if one exists, otherwise create a new one.
- *
  * @param {string} itemName - Name of item to roll
  * @returns {Promise} - Promise of item roll or notification
  */
@@ -72,7 +70,7 @@ export function rollItemMacro(itemName) {
   // Active actor, or inactive actor + token on scene allowed
   if (!(speaker.actor && speaker.scene))
     return ui.notifications.warn(
-      game.i18n.localize("OSE.warn.macrosNoTokenOwnedInScene")
+      game.i18n.localize("LBB.warn.macrosNoTokenOwnedInScene")
     );
 
   let actor;
@@ -83,14 +81,14 @@ export function rollItemMacro(itemName) {
   const items = actor ? actor.items.filter((i) => i.name === itemName) : [];
   if (items.length > 1) {
     ui.notifications.warn(
-      game.i18n.format("OSE.warn.moreThanOneItemWithName", {
+      game.i18n.format("LBB.warn.moreThanOneItemWithName", {
         actorName: actor.name,
         itemName,
       })
     );
   } else if (items.length === 0) {
     return ui.notifications.error(
-      game.i18n.format("OSE.error.noItemWithName", {
+      game.i18n.format("LBB.error.noItemWithName", {
         actorName: actor.name,
         itemName,
       })
@@ -104,14 +102,13 @@ export function rollItemMacro(itemName) {
 
 /**
  * Roll on a RollTable by uuid if it exists.
- *
  * @param {string} tableUuId - UuId of the RollTable
  */
 export function rollTableMacro(tableUuId) {
   fromUuid(tableUuId).then((table) => {
     if (table === null) {
       return ui.notifications.error(
-        game.i18n.format("OSE.error.noRollTableWithUuId", {
+        game.i18n.format("LBB.error.noRollTableWithUuId", {
           uuid: tableUuId,
         })
       );

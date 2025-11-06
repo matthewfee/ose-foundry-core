@@ -1,5 +1,5 @@
 /**
- * @file The entry point for the OSE system
+ * @file The entry point for the LBB system
  *       We should handle most of our setup here.
  */
 import OseActorSheetCharacter from "./module/actor/character-sheet";
@@ -7,6 +7,7 @@ import OseDataModelCharacter from "./module/actor/data-model-character";
 import OseDataModelMonster from "./module/actor/data-model-monster";
 import OseActor from "./module/actor/entity";
 import OseActorSheetMonster from "./module/actor/monster-sheet";
+import TokenRulerLBB from "./module/actor/token-ruler";
 
 import OseDataModelAbility from "./module/item/data-model-ability";
 import OseDataModelArmor from "./module/item/data-model-armor";
@@ -17,7 +18,10 @@ import OseDataModelWeapon from "./module/item/data-model-weapon";
 import OseItem from "./module/item/entity";
 import OseItemSheet from "./module/item/item-sheet";
 
-import { OSE } from "./module/config";
+import { LBBCombat } from "./module/combat/combat";
+import LBBCombatTracker from "./module/combat/combat-tracker";
+import { LBBCombatant } from "./module/combat/combatant";
+import { LBB } from "./module/config";
 import registerFVTTModuleAPIs from "./module/fvttModuleAPIs";
 import * as chat from "./module/helpers-chat";
 import handlebarsHelpers from "./module/helpers-handlebars";
@@ -30,11 +34,6 @@ import * as renderList from "./module/renderList";
 import { initializeTokenRing, promptTokenRingSelection } from "./module/rings";
 import registerSettings from "./module/settings";
 
-import { OSECombat } from "./module/combat/combat";
-import OSECombatTracker from "./module/combat/combat-tracker";
-import { OSECombatant } from "./module/combat/combatant";
-import TokenRulerOSE from "./module/actor/token-ruler";
-
 import "./e2e";
 
 /* -------------------------------------------- */
@@ -42,11 +41,11 @@ import "./e2e";
 /* -------------------------------------------- */
 
 Hooks.once("init", async () => {
-  CONFIG.OSE = OSE;
+  CONFIG.LBB = LBB;
 
   // Give modules a chance to add encumbrance schemes
   // They can do so by adding their encumbrance schemes
-  // to CONFIG.OSE.encumbranceOptions
+  // to CONFIG.LBB.encumbranceOptions
   Hooks.call("ose-setup-encumbrance");
 
   if (game.system.id === "ose-dev") {
@@ -59,18 +58,18 @@ Hooks.once("init", async () => {
   // Register custom system settings
   registerSettings();
 
-  CONFIG.Combat.documentClass = OSECombat;
-  CONFIG.Combatant.documentClass = OSECombatant;
+  CONFIG.Combat.documentClass = LBBCombat;
+  CONFIG.Combatant.documentClass = LBBCombatant;
   const isGroupInitiative =
     game.settings.get(game.system.id, "initiative") === "group";
   CONFIG.Combat.initiative = {
     decimals: 2,
-    formula: isGroupInitiative ? OSECombat.GROUP_FORMULA : OSECombat.FORMULA,
+    formula: isGroupInitiative ? LBBCombat.GROUP_FORMULA : LBBCombat.FORMULA,
   };
 
   CONFIG.Combat.fallbackTurnMarker = "icons/svg/circle.svg";
-  CONFIG.ui.combat = OSECombatTracker;
-  CONFIG.Token.rulerClass = TokenRulerOSE;
+  CONFIG.ui.combat = LBBCombatTracker;
+  CONFIG.Token.rulerClass = TokenRulerLBB;
 
   game.ose = {
     rollItemMacro: macros.rollItemMacro,
@@ -113,7 +112,7 @@ Hooks.once("init", async () => {
     {
       types: ["character"],
       makeDefault: true,
-      label: "OSE.SheetClassCharacter",
+      label: "LBB.SheetClassCharacter",
     }
   );
   foundry.documents.collections.Actors.registerSheet(
@@ -122,7 +121,7 @@ Hooks.once("init", async () => {
     {
       types: ["monster"],
       makeDefault: true,
-      label: "OSE.SheetClassMonster",
+      label: "LBB.SheetClassMonster",
     }
   );
 
@@ -135,7 +134,7 @@ Hooks.once("init", async () => {
     OseItemSheet,
     {
       makeDefault: true,
-      label: "OSE.SheetClassItem",
+      label: "LBB.SheetClassItem",
     }
   );
 
@@ -149,7 +148,7 @@ Hooks.once("setup", () => {
   // Localize CONFIG objects once up-front
   ["saves_short", "saves_long", "scores", "armor", "colors", "tags"].forEach(
     (o) => {
-      CONFIG.OSE[o] = Object.entries(CONFIG.OSE[o]).reduce((obj, e) => {
+      CONFIG.LBB[o] = Object.entries(CONFIG.LBB[o]).reduce((obj, e) => {
         const localized = { ...obj };
         localized[e[0]] = game.i18n.localize(e[1]);
         return localized;
@@ -161,7 +160,7 @@ Hooks.once("setup", () => {
   const languages = game.settings.get(game.system.id, "languages");
   if (languages !== "") {
     const langArray = languages.split(",").map((s) => s.trim());
-    CONFIG.OSE.languages = langArray;
+    CONFIG.LBB.languages = langArray;
   }
 });
 
@@ -184,7 +183,7 @@ Hooks.on("activateActorDirectory", party.addControl);
  */
 Hooks.on("renderSettings", async (app, html) => {
   const gamesystem = html.querySelector("section.info");
-  const template = `${OSE.systemPath()}/templates/chat/license.html`;
+  const template = `${LBB.systemPath()}/templates/chat/license.html`;
   const rendered = await foundry.applications.handlebars.renderTemplate(
     template
   );
@@ -198,13 +197,13 @@ Hooks.on("renderChatMessageHTML", chat.addChatMessageButtons);
 Hooks.on("renderRollTableSheet", treasure.augmentTable);
 Hooks.on("updateActor", party.update);
 /**
- * @param {OSECombatTracker} app - The combat tracker application
+ * @param {LBBCombatTracker} app - The combat tracker application
  * @param {HTMLElement} html - The HTML element of the combat tracker
  */
 Hooks.on("renderCombatTracker", (app, html) =>
   app.renderGroups(html instanceof HTMLElement ? html : html[0])
 );
-/** @param {OSECombatant} combatant */
+/** @param {LBBCombatant} combatant */
 Hooks.on("createCombatant", (combatant) => {
   if (
     game.settings.get(game.system.id, "initiative") !== "group" ||
@@ -218,5 +217,5 @@ Hooks.on("createCombatant", (combatant) => {
 Hooks.on("renderCompendium", renderList.RenderCompendium);
 Hooks.on("activateItemDirectory", renderList.RenderItemDirectory);
 
-Hooks.on("OSE.Party.showSheet", OsePartySheet.showPartySheet);
+Hooks.on("LBB.Party.showSheet", OsePartySheet.showPartySheet);
 Hooks.once("initializeDynamicTokenRingConfig", initializeTokenRing);

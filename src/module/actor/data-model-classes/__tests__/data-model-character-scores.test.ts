@@ -6,7 +6,7 @@ import OseDataModelCharacterScores from "../data-model-character-scores";
 
 export const key = "ose.actor.datamodel.character.scores";
 export const options = {
-  displayName: "OSE: Actor: Data Model: Character Ability Scores",
+  displayName: "LBB: Actor: Data Model: Character Ability Scores",
 };
 
 export default ({ describe, it, expect }: QuenchMethods) => {

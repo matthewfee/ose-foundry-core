@@ -1,4 +1,4 @@
-import OSE from "./config";
+import LBB from "./config";
 
 /**
  * Adds custom dynamic token ring option.
@@ -10,29 +10,29 @@ export function initializeTokenRing(
   config.addConfig(
     "ose-default-black-white",
     new foundry.canvas.placeables.tokens.DynamicRingData({
-      label: "OSE.rings.BlackWhite",
-      spritesheet: `${OSE.assetsPath}/rings/black-white.json`,
+      label: "LBB.rings.BlackWhite",
+      spritesheet: `${LBB.assetsPath}/rings/black-white.json`,
     })
   );
 }
 
 /**
- * Prompts the user to select the default OSE dynamic token ring.
+ * Prompts the user to select the default LBB dynamic token ring.
  * Will do nothing if the user has previously been prompted.
  */
 export async function promptTokenRingSelection() {
   const hasPrompted = game.settings.get(
     game.system.id,
-    "hasPromptedDefaultOSETokenRing"
+    "hasPromptedDefaultLBBTokenRing"
   );
   if (hasPrompted) return;
 
   if (
     await foundry.applications.api.DialogV2.confirm({
       window: {
-        title: game.i18n.localize("OSE.dialog.TokenRingPrompt.Title"),
+        title: game.i18n.localize("LBB.dialog.TokenRingPrompt.Title"),
       },
-      content: game.i18n.localize("OSE.dialog.TokenRingPrompt.Content"),
+      content: game.i18n.localize("LBB.dialog.TokenRingPrompt.Content"),
     })
   ) {
     await game.settings.set(
@@ -43,7 +43,7 @@ export async function promptTokenRingSelection() {
   }
   await game.settings.set(
     game.system.id,
-    "hasPromptedDefaultOSETokenRing",
+    "hasPromptedDefaultLBBTokenRing",
     true
   );
 }

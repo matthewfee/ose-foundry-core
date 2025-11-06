@@ -1,7 +1,7 @@
 /**
  * @file A place to store Handlebars helpers for our templates
  */
-import OSE, { InventoryItemTag } from "./config";
+import LBB, { InventoryItemTag } from "./config";
 
 const registerHelpers = async () => {
   // Handlebars template helpers
@@ -42,11 +42,11 @@ const registerHelpers = async () => {
   );
 
   Handlebars.registerHelper("getTagIcon", (tagValue: string) => {
-    const tagKey = (Object.keys(CONFIG.OSE.tags) as InventoryItemTag[])
+    const tagKey = (Object.keys(CONFIG.LBB.tags) as InventoryItemTag[])
       // find key for the tag display name who's name matches the provided tag text.
-      .find((findTagName) => CONFIG.OSE.tags[findTagName] === tagValue);
+      .find((findTagName) => CONFIG.LBB.tags[findTagName] === tagValue);
     // if that tag key is found, return the image for the tag key
-    return tagKey ? CONFIG.OSE.tag_images[tagKey] : null;
+    return tagKey ? CONFIG.LBB.tag_images[tagKey] : null;
   });
 
   Handlebars.registerHelper("counter", (status, value, max) =>
@@ -64,19 +64,19 @@ const registerHelpers = async () => {
 
   Handlebars.registerHelper(
     "path",
-    (relativePath) => `${OSE.systemPath()}${relativePath}`
+    (relativePath) => `${LBB.systemPath()}${relativePath}`
   );
 
   Handlebars.registerHelper(
     "asset",
-    (relativePath) => `${OSE.assetsPath}${relativePath}`
+    (relativePath) => `${LBB.assetsPath}${relativePath}`
   );
 
   Handlebars.registerHelper("ceil", (val) => Math.ceil(val));
 
   Handlebars.registerHelper(
     "partial",
-    (path) => `${OSE.systemPath()}/templates/${path}`
+    (path) => `${LBB.systemPath()}/templates/${path}`
   );
 };
 

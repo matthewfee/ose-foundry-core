@@ -8,7 +8,7 @@ import OseParty from "../party";
 import OsePartySheet from "../party-sheet";
 
 export const key = "ose.party.entity";
-export const options = { displayName: "OSE: Party: Entity" };
+export const options = { displayName: "LBB: Party: Entity" };
 
 const createMockActor = async (type: string, data: object = {}) =>
   createMockActorKey(type, data, key);

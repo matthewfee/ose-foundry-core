@@ -1,14 +1,14 @@
 /**
  * @file An application for dispensing XP to party members
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseParty from "./party";
 
 export default class OsePartyXP extends FormApplication {
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["ose", "dialog", "party-xp"],
-      template: `${OSE.systemPath()}/templates/apps/party-xp.html`,
+      template: `${LBB.systemPath()}/templates/apps/party-xp.html`,
       width: 300,
       height: "auto",
       resizable: false,
@@ -20,26 +20,24 @@ export default class OsePartyXP extends FormApplication {
 
   /**
    * Add the Entity name into the window title
-   *
    * @type {string}
    */
   // eslint-disable-next-line class-methods-use-this
   get title() {
-    return game.i18n.localize("OSE.dialog.xp.deal");
+    return game.i18n.localize("LBB.dialog.xp.deal");
   }
 
   /* -------------------------------------------- */
 
   /**
    * Construct and return the data object used to render the HTML template for this form application.
-   *
    * @returns {object}
    */
   getData() {
     return {
       actors: OseParty.currentParty,
       data: this.object,
-      config: CONFIG.OSE,
+      config: CONFIG.LBB,
       user: game.user,
       settings: game.settings,
     };

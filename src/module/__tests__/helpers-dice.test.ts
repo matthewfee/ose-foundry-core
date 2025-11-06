@@ -14,7 +14,7 @@ import OseDice from "../helpers-dice";
 
 export const key = "ose.helpers.dice";
 export const options = {
-  displayName: "OSE: Helpers: Dice",
+  displayName: "LBB: Helpers: Dice",
 };
 
 const createMockRoll = (
@@ -395,9 +395,7 @@ export default ({
       });
 
       it("Equal than target AC is successful", () => {
-        const roll = createMockRoll(
-          data.roll.target.actor.system.aac.value
-        );
+        const roll = createMockRoll(data.roll.target.actor.system.aac.value);
         expect(OseDice.digestAttackResult(data, roll).isSuccess).equal(true);
         expect(OseDice.digestAttackResult(data, roll).isFailure).equal(false);
       });

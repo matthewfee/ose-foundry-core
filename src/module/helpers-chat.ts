@@ -7,7 +7,6 @@ import { OseContextMenuEntry } from "../global";
 
 /**
  * Apply damage to a target actor
- *
  * @param {Actor | null} actor - The target actor to apply damage to
  * @param {string} amount - The amount of damage to apply
  * @param {1 | -1} multiplier - The multiplier to apply to the damage
@@ -21,7 +20,7 @@ async function applyDamageToTarget(
 ) {
   if (!game.user?.isGM || !(actor instanceof OseActor)) {
     ui.notifications?.error(
-      game.i18n.format("OSE.error.cantDealDamageTo", { nameOrId })
+      game.i18n.format("LBB.error.cantDealDamageTo", { nameOrId })
     );
     return;
   }
@@ -31,7 +30,6 @@ async function applyDamageToTarget(
 /**
  * Apply rolled dice damage to the token or tokens which are currently controlled.
  * This allows for damage to be scaled by a multiplier to account for healing, critical hits, or resistance
- *
  * @param {HTMLElement} html - The chat entry which contains the roll data
  * @param {number} multiplier - A damage multiplier to apply to the rolled damage.
  */
@@ -42,7 +40,7 @@ function applyChatCardDamage(html: HTMLElement, multiplier: 1 | -1) {
   ] as HTMLElement;
   const amount = lastDiceTotalTarget?.textContent || "0";
   const dmgTgt = game.settings.get(game.system.id, "applyDamageOption");
-  if (dmgTgt === CONFIG.OSE.apply_damage_options.originalTarget) {
+  if (dmgTgt === CONFIG.LBB.apply_damage_options.originalTarget) {
     const victimId = (html.querySelector(".chat-target") as HTMLElement)
       ?.dataset.id;
     (async () => {
@@ -55,12 +53,12 @@ function applyChatCardDamage(html: HTMLElement, multiplier: 1 | -1) {
       );
     })();
   }
-  if (dmgTgt === CONFIG.OSE.apply_damage_options.targeted) {
+  if (dmgTgt === CONFIG.LBB.apply_damage_options.targeted) {
     game.user?.targets.forEach((t) =>
       applyDamageToTarget(t.actor, amount, multiplier, t.name)
     );
   }
-  if (dmgTgt === CONFIG.OSE.apply_damage_options.selected) {
+  if (dmgTgt === CONFIG.LBB.apply_damage_options.selected) {
     canvas.tokens?.controlled.forEach((t) =>
       applyDamageToTarget(t.actor, amount, multiplier, t.name)
     );
@@ -69,7 +67,6 @@ function applyChatCardDamage(html: HTMLElement, multiplier: 1 | -1) {
 
 /**
  * Check if the chat card can apply damage
- *
  * @param {HTMLElement} html - The chat card HTML element
  */
 function canApplyDamage(html: HTMLElement) {
@@ -81,25 +78,29 @@ function canApplyDamage(html: HTMLElement) {
     "applyDamageOption"
   );
   switch (applyDamageOption) {
-    case CONFIG.OSE.apply_damage_options.originalTarget:
+    case CONFIG.LBB.apply_damage_options.originalTarget: {
       const chatTargets = html.querySelectorAll(".chat-target");
       const lastChatTarget = chatTargets[chatTargets.length - 1] as HTMLElement;
       return !!lastChatTarget?.dataset.id;
+    }
 
-    case CONFIG.OSE.apply_damage_options.targeted:
+    case CONFIG.LBB.apply_damage_options.targeted: {
       return !!game.user?.targets?.size;
+    }
 
-    case CONFIG.OSE.apply_damage_options.selected:
+    case CONFIG.LBB.apply_damage_options.selected: {
       return !!canvas.tokens?.controlled.length;
+    }
 
-    default:
+    default: {
       ui.notifications?.error(
-        game.i18n.format("OSE.error.unexpectedSettings", {
+        game.i18n.format("LBB.error.unexpectedSettings", {
           configName: "applyDamageOption",
           configValue: applyDamageOption,
         })
       );
       return false;
+    }
   }
 }
 
@@ -108,7 +109,6 @@ const canApply: OseContextMenuEntry["condition"] = (li) => canApplyDamage(li);
 /**
  * This function is used to hook into the Chat Log context menu to add additional options to each message
  * These options make it easy to conveniently apply damage to controlled tokens based on the value of a Roll
- *
  * @param {object} _ - Unused jQuery collection
  * @param {Array} options - The list of context menu options
  * @returns {undefined}
@@ -119,13 +119,13 @@ export const addChatMessageContextOptions = (
 ) => {
   options.push(
     {
-      name: game.i18n.localize("OSE.messages.applyDamage"),
+      name: game.i18n.localize("LBB.messages.applyDamage"),
       icon: '<i class="fas fa-user-minus"></i>',
       condition: canApply,
       callback: (li) => applyChatCardDamage(li, 1),
     },
     {
-      name: game.i18n.localize("OSE.messages.applyHealing"),
+      name: game.i18n.localize("LBB.messages.applyHealing"),
       icon: '<i class="fas fa-user-plus"></i>',
       condition: canApply,
       callback: (li) => applyChatCardDamage(li, -1),

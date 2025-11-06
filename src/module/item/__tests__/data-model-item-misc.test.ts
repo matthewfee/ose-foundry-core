@@ -6,7 +6,7 @@ import { QuenchMethods } from "../../../e2e";
 import OseDataModelItem from "../data-model-item";
 
 export const key = "ose.item.datamodel.misc";
-export const options = { displayName: "OSE: Item: Data Model: Misc" };
+export const options = { displayName: "LBB: Item: Data Model: Misc" };
 
 export default ({ describe, it, expect }: QuenchMethods) => {
   describe("manualTags()", () => {
@@ -39,12 +39,12 @@ export default ({ describe, it, expect }: QuenchMethods) => {
     });
 
     it("Can create autoTags", () => {
-      miscItem.tags = [{ value: CONFIG.OSE.tags.blunt }];
+      miscItem.tags = [{ value: CONFIG.LBB.tags.blunt }];
       expect(miscItem.tags.length).equal(1);
-      expect(miscItem.autoTags[0].label).equal(CONFIG.OSE.tags.blunt);
+      expect(miscItem.autoTags[0].label).equal(CONFIG.LBB.tags.blunt);
       expect(miscItem.autoTags[0].icon).equal("fa-hammer-crash");
       expect(miscItem.autoTags[0].image).equal(
-        `${CONFIG.OSE.assetsPath}/blunt.png`
+        `${CONFIG.LBB.assetsPath}/blunt.png`
       );
     });
   });

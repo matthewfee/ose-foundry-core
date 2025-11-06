@@ -6,7 +6,7 @@ import { QuenchMethods } from "../../e2e";
 
 export const key = "ose.helpers.handlebars";
 export const options = {
-  displayName: "OSE: Helpers: Handlebars",
+  displayName: "LBB: Helpers: Handlebars",
 };
 
 export default ({ describe, it, expect }: QuenchMethods) => {
@@ -123,11 +123,11 @@ export default ({ describe, it, expect }: QuenchMethods) => {
       });
 
       describe("is functional", () => {
-        const tags = Object.keys(CONFIG.OSE.tags);
+        const tags = Object.keys(CONFIG.LBB.tags);
         tags.forEach((tag) => {
           it(`for ${tag} tag`, async () => {
-            expect(Handlebars.helpers.getTagIcon(CONFIG.OSE.tags[tag])).equal(
-              CONFIG.OSE.tag_images[tag]
+            expect(Handlebars.helpers.getTagIcon(CONFIG.LBB.tags[tag])).equal(
+              CONFIG.LBB.tag_images[tag]
             );
           });
         });
@@ -177,7 +177,7 @@ export default ({ describe, it, expect }: QuenchMethods) => {
 
       it("is functional", () => {
         expect(Handlebars.helpers.path("/test")).equal(
-          `${CONFIG.OSE.systemPath()}/test`
+          `${CONFIG.LBB.systemPath()}/test`
         );
       });
     });
@@ -190,7 +190,7 @@ export default ({ describe, it, expect }: QuenchMethods) => {
 
       it("is functional", () => {
         expect(Handlebars.helpers.asset("/test")).equal(
-          `${CONFIG.OSE.assetsPath}/test`
+          `${CONFIG.LBB.assetsPath}/test`
         );
       });
     });

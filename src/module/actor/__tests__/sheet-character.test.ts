@@ -19,7 +19,7 @@ import {
 import OseActorSheetCharacter from "../character-sheet";
 
 export const key = "ose.actor.sheet.character";
-export const options = { displayName: "OSE: Actor: Sheet: Character" };
+export const options = { displayName: "LBB: Actor: Sheet: Character" };
 
 export default ({ describe, it, expect, after, afterEach }: QuenchMethods) => {
   after(async () => {

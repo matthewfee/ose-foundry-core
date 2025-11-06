@@ -5,7 +5,7 @@ import OseDataModelCharacterEncumbrance, {
   CharacterEncumbrance,
 } from "./data-model-character-encumbrance";
 
-// import { OSE } from '../../config';
+// import { LBB } from '../../config';
 
 /**
  * @todo Add template path for encumbrance bar
@@ -27,7 +27,7 @@ export default class OseDataModelCharacterEncumbranceDetailed
   /**
    * The human-readable label for this encumbrance scheme
    */
-  static localizedLabel = "OSE.Setting.EncumbranceDetailed";
+  static localizedLabel = "LBB.Setting.EncumbranceDetailed";
 
   /**
    * The weight (in coins) to add to the total weight value if the character has adventuring gear

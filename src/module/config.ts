@@ -1,5 +1,5 @@
 /**
- * @file System-wide configuration settings. Should be reachable elsewhere in the system at `CONFIG.OSE`
+ * @file System-wide configuration settings. Should be reachable elsewhere in the system at `CONFIG.LBB`
  */
 import OseDataModelCharacterEncumbranceBasic from "./actor/data-model-classes/data-model-character-encumbrance-basic";
 import OseDataModelCharacterEncumbranceComplete from "./actor/data-model-classes/data-model-character-encumbrance-complete";
@@ -7,7 +7,7 @@ import OseDataModelCharacterEncumbranceDetailed from "./actor/data-model-classes
 import OseDataModelCharacterEncumbranceDisabled from "./actor/data-model-classes/data-model-character-encumbrance-disabled";
 import OseDataModelCharacterEncumbranceItemBased from "./actor/data-model-classes/data-model-character-encumbrance-item-based";
 
-export type OseConfig = typeof OSE;
+export type OseConfig = typeof LBB;
 
 export type Attribute = keyof OseConfig["scores"];
 export type ExplorationSkill = keyof OseConfig["exploration_skills"];
@@ -19,12 +19,12 @@ export type InventoryItemTag = keyof OseConfig["tags"];
 export type EncumbranceOption = keyof OseConfig["encumbranceOptions"];
 export type ApplyDamageOption = keyof OseConfig["apply_damage_options"];
 
-export const OSE = {
+export const LBB = {
   /** Path for system dist */
   systemPath(): string {
     return `${this.systemRoot}/dist`;
   },
-  /** Root path for OSE system */
+  /** Root path for LBB system */
   get systemRoot(): string {
     return `/systems/${game.system.id}`;
   },
@@ -44,32 +44,32 @@ export const OSE = {
     itembased: OseDataModelCharacterEncumbranceItemBased,
   },
   scores: {
-    str: "OSE.scores.str.long",
-    int: "OSE.scores.int.long",
-    dex: "OSE.scores.dex.long",
-    wis: "OSE.scores.wis.long",
-    con: "OSE.scores.con.long",
-    cha: "OSE.scores.cha.long",
+    str: "LBB.scores.str.long",
+    int: "LBB.scores.int.long",
+    dex: "LBB.scores.dex.long",
+    wis: "LBB.scores.wis.long",
+    con: "LBB.scores.con.long",
+    cha: "LBB.scores.cha.long",
   },
   scores_short: {
-    str: "OSE.scores.str.short",
-    int: "OSE.scores.int.short",
-    dex: "OSE.scores.dex.short",
-    wis: "OSE.scores.wis.short",
-    con: "OSE.scores.con.short",
-    cha: "OSE.scores.cha.short",
+    str: "LBB.scores.str.short",
+    int: "LBB.scores.int.short",
+    dex: "LBB.scores.dex.short",
+    wis: "LBB.scores.wis.short",
+    con: "LBB.scores.con.short",
+    cha: "LBB.scores.cha.short",
   },
   exploration_skills: {
-    ld: "OSE.exploration.ld.long",
-    od: "OSE.exploration.od.long",
-    sd: "OSE.exploration.sd.long",
-    fs: "OSE.exploration.ft.long",
+    ld: "LBB.exploration.ld.long",
+    od: "LBB.exploration.od.long",
+    sd: "LBB.exploration.sd.long",
+    fs: "LBB.exploration.ft.long",
   },
   exploration_skills_short: {
-    ld: "OSE.exploration.ld.abrev",
-    od: "OSE.exploration.od.abrev",
-    sd: "OSE.exploration.sd.abrev",
-    fs: "OSE.exploration.ft.abrev",
+    ld: "LBB.exploration.ld.abrev",
+    od: "LBB.exploration.od.abrev",
+    sd: "LBB.exploration.sd.abrev",
+    fs: "LBB.exploration.ft.abrev",
   },
   roll_type: {
     result: "=",
@@ -77,24 +77,24 @@ export const OSE = {
     below: "≤",
   },
   saves_short: {
-    death: "OSE.saves.death.short",
-    wand: "OSE.saves.wand.short",
-    paralysis: "OSE.saves.paralysis.short",
-    breath: "OSE.saves.breath.short",
-    spell: "OSE.saves.spell.short",
+    death: "LBB.saves.death.short",
+    wand: "LBB.saves.wand.short",
+    paralysis: "LBB.saves.paralysis.short",
+    breath: "LBB.saves.breath.short",
+    spell: "LBB.saves.spell.short",
   },
   saves_long: {
-    death: "OSE.saves.death.long",
-    wand: "OSE.saves.wand.long",
-    paralysis: "OSE.saves.paralysis.long",
-    breath: "OSE.saves.breath.long",
-    spell: "OSE.saves.spell.long",
+    death: "LBB.saves.death.long",
+    wand: "LBB.saves.wand.long",
+    paralysis: "LBB.saves.paralysis.long",
+    breath: "LBB.saves.breath.long",
+    spell: "LBB.saves.spell.long",
   },
   armor: {
-    unarmored: "OSE.armor.unarmored",
-    light: "OSE.armor.light",
-    heavy: "OSE.armor.heavy",
-    shield: "OSE.armor.shield",
+    unarmored: "LBB.armor.unarmored",
+    light: "LBB.armor.light",
+    heavy: "LBB.armor.heavy",
+    shield: "LBB.armor.shield",
   },
   apply_damage_options: {
     selected: "selected",
@@ -102,13 +102,13 @@ export const OSE = {
     originalTarget: "originalTarget",
   },
   colors: {
-    green: "OSE.colors.green",
-    red: "OSE.colors.red",
-    yellow: "OSE.colors.yellow",
-    purple: "OSE.colors.purple",
-    blue: "OSE.colors.blue",
-    orange: "OSE.colors.orange",
-    white: "OSE.colors.white",
+    green: "LBB.colors.green",
+    red: "LBB.colors.red",
+    yellow: "LBB.colors.yellow",
+    purple: "LBB.colors.purple",
+    blue: "LBB.colors.blue",
+    orange: "LBB.colors.orange",
+    white: "LBB.colors.white",
   },
   languages: [
     "Common",
@@ -136,108 +136,108 @@ export const OSE = {
     "Pixie",
   ],
   tags: {
-    melee: "OSE.items.Melee",
-    missile: "OSE.items.Missile",
-    slow: "OSE.items.Slow",
-    twohanded: "OSE.items.TwoHanded",
-    blunt: "OSE.items.Blunt",
-    brace: "OSE.items.Brace",
-    splash: "OSE.items.Splash",
-    reload: "OSE.items.Reload",
-    charge: "OSE.items.Charge",
+    melee: "LBB.items.Melee",
+    missile: "LBB.items.Missile",
+    slow: "LBB.items.Slow",
+    twohanded: "LBB.items.TwoHanded",
+    blunt: "LBB.items.Blunt",
+    brace: "LBB.items.Brace",
+    splash: "LBB.items.Splash",
+    reload: "LBB.items.Reload",
+    charge: "LBB.items.Charge",
   },
   auto_tags: {
     get melee() {
       return {
-        label: CONFIG.OSE.tags.melee,
-        image: `${CONFIG.OSE.assetsPath}/melee.png`,
+        label: CONFIG.LBB.tags.melee,
+        image: `${CONFIG.LBB.assetsPath}/melee.png`,
         icon: "fa-sword",
       };
     },
     get missile() {
       return {
-        label: CONFIG.OSE.tags.missile,
-        image: `${CONFIG.OSE.assetsPath}/missile.png`,
+        label: CONFIG.LBB.tags.missile,
+        image: `${CONFIG.LBB.assetsPath}/missile.png`,
         icon: "fa-bow-arrow",
       };
     },
     get slow() {
       return {
-        label: CONFIG.OSE.tags.slow,
-        image: `${CONFIG.OSE.assetsPath}/slow.png`,
+        label: CONFIG.LBB.tags.slow,
+        image: `${CONFIG.LBB.assetsPath}/slow.png`,
         icon: "fa-weight-hanging",
       };
     },
     get twohanded() {
       return {
-        label: CONFIG.OSE.tags.twohanded,
-        image: `${CONFIG.OSE.assetsPath}/twohanded.png`,
+        label: CONFIG.LBB.tags.twohanded,
+        image: `${CONFIG.LBB.assetsPath}/twohanded.png`,
         icon: "fa-hands-holding",
       };
     },
     get blunt() {
       return {
-        label: CONFIG.OSE.tags.blunt,
-        image: `${CONFIG.OSE.assetsPath}/blunt.png`,
+        label: CONFIG.LBB.tags.blunt,
+        image: `${CONFIG.LBB.assetsPath}/blunt.png`,
         icon: "fa-hammer-crash",
       };
     },
     get brace() {
       return {
-        label: CONFIG.OSE.tags.brace,
-        image: `${CONFIG.OSE.assetsPath}/brace.png`,
+        label: CONFIG.LBB.tags.brace,
+        image: `${CONFIG.LBB.assetsPath}/brace.png`,
         icon: "fa-block-brick",
       };
     },
     get splash() {
       return {
-        label: CONFIG.OSE.tags.splash,
-        image: `${CONFIG.OSE.assetsPath}/splash.png`,
+        label: CONFIG.LBB.tags.splash,
+        image: `${CONFIG.LBB.assetsPath}/splash.png`,
         icon: "fa-burst",
       };
     },
     get reload() {
       return {
-        label: CONFIG.OSE.tags.reload,
-        image: `${CONFIG.OSE.assetsPath}/reload.png`,
+        label: CONFIG.LBB.tags.reload,
+        image: `${CONFIG.LBB.assetsPath}/reload.png`,
         icon: "fa-gear",
       };
     },
     get charge() {
       return {
-        label: CONFIG.OSE.tags.charge,
-        image: `${CONFIG.OSE.assetsPath}/charge.png`,
+        label: CONFIG.LBB.tags.charge,
+        image: `${CONFIG.LBB.assetsPath}/charge.png`,
         icon: "fa-person-running",
       };
     },
   },
   tag_images: {
     get melee() {
-      return `${CONFIG.OSE.assetsPath}/melee.png`;
+      return `${CONFIG.LBB.assetsPath}/melee.png`;
     },
     get missile() {
       return `fa-bow-arrow`;
     },
     get slow() {
-      return `${CONFIG.OSE.assetsPath}/slow.png`;
+      return `${CONFIG.LBB.assetsPath}/slow.png`;
     },
     get twohanded() {
-      return `${CONFIG.OSE.assetsPath}/twohanded.png`;
+      return `${CONFIG.LBB.assetsPath}/twohanded.png`;
     },
     get blunt() {
-      return `${CONFIG.OSE.assetsPath}/blunt.png`;
+      return `${CONFIG.LBB.assetsPath}/blunt.png`;
     },
     get brace() {
-      return `${CONFIG.OSE.assetsPath}/brace.png`;
+      return `${CONFIG.LBB.assetsPath}/brace.png`;
     },
     get splash() {
-      return `${CONFIG.OSE.assetsPath}/splash.png`;
+      return `${CONFIG.LBB.assetsPath}/splash.png`;
     },
     get reload() {
-      return `${CONFIG.OSE.assetsPath}/reload.png`;
+      return `${CONFIG.LBB.assetsPath}/reload.png`;
     },
     get charge() {
-      return `${CONFIG.OSE.assetsPath}/charge.png`;
+      return `${CONFIG.LBB.assetsPath}/charge.png`;
     },
   },
   monster_saves: {
@@ -325,4 +325,4 @@ export const OSE = {
   },
 };
 
-export default OSE;
+export default LBB;

@@ -1,5 +1,5 @@
 /**
- * @file Combat tests for OSE module
+ * @file Combat tests for LBB module
  */
 // eslint-disable-next-line import/no-cycle
 import OseActor from "../../actor/entity";
@@ -13,11 +13,11 @@ import {
   trashChat,
   waitForInput,
 } from "../../../e2e/testUtils";
-import { OSECombat } from "../combat";
+import { LBBCombat } from "../combat";
 
 export const key = "ose.combat";
 export const options = {
-  displayName: "OSE: Combat",
+  displayName: "LBB: Combat",
 };
 
 export default ({
@@ -28,7 +28,7 @@ export default ({
   afterEach,
   before,
 }: QuenchMethods) => {
-  const oseCombat = new OSECombat();
+  const oseCombat = new LBBCombat();
   let pc1: OseActor | Document | null = null;
   let pc2: OseActor | Document | null = null;
   let friendlyCharacter1: OseActor | Document | null = null;
@@ -305,21 +305,21 @@ export default ({
 
   describe("Static properties", () => {
     it("should have the correct initiative formula", () => {
-      expect(OSECombat.FORMULA).to.equal("1d6 + @init");
-      expect(OSECombat.GROUP_FORMULA).to.equal("1d6");
+      expect(LBBCombat.FORMULA).to.equal("1d6 + @init");
+      expect(LBBCombat.GROUP_FORMULA).to.equal("1d6");
     });
 
-    it("GROUPS should combine OSE colors with action groups", () => {
-      expect(OSECombat.GROUPS).to.eql({
-        green: game.i18n.localize("OSE.colors.green"),
-        red: game.i18n.localize("OSE.colors.red"),
-        yellow: game.i18n.localize("OSE.colors.yellow"),
-        purple: game.i18n.localize("OSE.colors.purple"),
-        blue: game.i18n.localize("OSE.colors.blue"),
-        orange: game.i18n.localize("OSE.colors.orange"),
-        white: game.i18n.localize("OSE.colors.white"),
-        slow: game.i18n.localize("OSE.items.Slow"),
-        cast: game.i18n.localize("OSE.spells.Cast"),
+    it("GROUPS should combine LBB colors with action groups", () => {
+      expect(LBBCombat.GROUPS).to.eql({
+        green: game.i18n.localize("LBB.colors.green"),
+        red: game.i18n.localize("LBB.colors.red"),
+        yellow: game.i18n.localize("LBB.colors.yellow"),
+        purple: game.i18n.localize("LBB.colors.purple"),
+        blue: game.i18n.localize("LBB.colors.blue"),
+        orange: game.i18n.localize("LBB.colors.orange"),
+        white: game.i18n.localize("LBB.colors.white"),
+        slow: game.i18n.localize("LBB.items.Slow"),
+        cast: game.i18n.localize("LBB.spells.Cast"),
       });
     });
   });
@@ -576,11 +576,11 @@ export default ({
       );
       await waitForInput();
       expect(game.messages.size).to.equal(3);
-      for (const group of game.combat.groups.contents.map(g => g.name)) {
+      for (const group of game.combat.groups.contents.map((g) => g.name)) {
         expect(
           game.messages.contents.some((cm) =>
             cm.flavor.includes(
-              game.i18n.format("OSE.roll.initiative", { group })
+              game.i18n.format("LBB.roll.initiative", { group })
             )
           )
         ).to.be.true;
@@ -652,11 +652,11 @@ export default ({
       expect(game.combat?.groups?.size).to.equal(3);
       expect(game.combat?.combatants?.size).to.equal(20);
       expect(game.messages.size).to.equal(3);
-      for (const group of game.combat.groups.contents.map(g => g.name)) {
+      for (const group of game.combat.groups.contents.map((g) => g.name)) {
         expect(
           game.messages.contents.some((cm) =>
             cm.flavor.includes(
-              game.i18n.format("OSE.roll.initiative", { group })
+              game.i18n.format("LBB.roll.initiative", { group })
             )
           )
         ).to.be.true;
@@ -971,11 +971,13 @@ export default ({
       );
       await waitForInput();
       expect(game.messages.size).to.equal(20);
-      for (const combatant of game.combat.combatants.contents.map(g => g.name)) {
+      for (const combatant of game.combat.combatants.contents.map(
+        (g) => g.name
+      )) {
         expect(
           game.messages.contents.some((cm) =>
             cm.flavor.includes(
-              game.i18n.format("OSE.roll.individualInit", {
+              game.i18n.format("LBB.roll.individualInit", {
                 name: combatant,
               })
             )

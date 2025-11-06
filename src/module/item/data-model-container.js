@@ -51,7 +51,7 @@ export default class OseDataModelContainer extends foundry.abstract
     if (!this.tags) return null;
 
     const tagNames = new Set(
-      Object.values(CONFIG.OSE.auto_tags).map(({ label }) => label)
+      Object.values(CONFIG.LBB.auto_tags).map(({ label }) => label)
     );
     return this.tags
       .filter(({ value }) => !tagNames.has(value))
@@ -59,7 +59,7 @@ export default class OseDataModelContainer extends foundry.abstract
   }
 
   get autoTags() {
-    const tagNames = Object.values(CONFIG.OSE.auto_tags);
+    const tagNames = Object.values(CONFIG.LBB.auto_tags);
 
     const autoTags = this.tags.map(({ value }) =>
       tagNames.find(({ label }) => value === label)

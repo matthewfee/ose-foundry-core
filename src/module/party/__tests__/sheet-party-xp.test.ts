@@ -7,7 +7,7 @@ import { openWindows, waitForInput } from "../../../e2e/testUtils";
 import OsePartyXP from "../party-xp";
 
 export const key = "ose.party-xp.sheet";
-export const options = { displayName: "OSE: Party XP: Sheet" };
+export const options = { displayName: "LBB: Party XP: Sheet" };
 
 export default ({ describe, it, expect, assert }: QuenchMethods) => {
   describe("defaultOptions()", () => {

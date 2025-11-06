@@ -28,7 +28,7 @@ import OseActor from "../entity";
 
 export const key = "ose.actor.entity";
 export const options = {
-  displayName: "OSE: Actor: Entity",
+  displayName: "LBB: Actor: Entity",
   preSelected: true,
 };
 
@@ -585,7 +585,7 @@ export default ({
         await waitForInput();
         expect(game.messages?.size).equal(1);
         expect(game.messages?.contents[0].content).contain(
-          game.i18n.format("OSE.roll.appearing", { type: "2" })
+          game.i18n.format("LBB.roll.appearing", { type: "2" })
         );
         await actor.delete();
       });
@@ -597,7 +597,7 @@ export default ({
         await waitForInput();
         expect(game.messages?.size).equal(1);
         expect(game.messages?.contents[0].content).contain(
-          game.i18n.format("OSE.roll.appearing", { type: "1" })
+          game.i18n.format("LBB.roll.appearing", { type: "1" })
         );
         await actor.delete();
       });
@@ -617,8 +617,8 @@ export default ({
         await actor.rollExploration(expl, { fastForward: true });
         await waitForInput();
         expect(game.messages?.contents[0].content).contain(
-          game.i18n.format("OSE.roll.exploration", {
-            exploration: game.i18n.localize(`OSE.exploration.${expl}.long`),
+          game.i18n.format("LBB.roll.exploration", {
+            exploration: game.i18n.localize(`LBB.exploration.${expl}.long`),
           })
         );
         await actor.delete();
@@ -647,7 +647,7 @@ export default ({
       await waitForInput();
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `test - ${game.i18n.localize("OSE.Damage")}`
+        `test - ${game.i18n.localize("LBB.Damage")}`
       );
       await actor.delete();
     });
@@ -659,7 +659,7 @@ export default ({
       await waitForInput();
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `test - ${game.i18n.localize("OSE.Damage")}`
+        `test - ${game.i18n.localize("LBB.Damage")}`
       );
       await actor.delete();
     });
@@ -674,7 +674,7 @@ export default ({
       await waitForInput();
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `test - ${game.i18n.localize("OSE.Damage")}`
+        `test - ${game.i18n.localize("LBB.Damage")}`
       );
       expect(game.messages?.contents[0].content).contain("15");
       await actor.delete();
@@ -692,7 +692,7 @@ export default ({
       await waitForInput();
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `test - ${game.i18n.localize("OSE.Damage")}`
+        `test - ${game.i18n.localize("LBB.Damage")}`
       );
       expect(game.messages?.contents[0].content).contain("15 - 3");
       await actor.delete();
@@ -817,7 +817,7 @@ export default ({
       await waitForInput();
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        game.i18n.format("OSE.roll.attacksWith", { name: item?.name })
+        game.i18n.format("LBB.roll.attacksWith", { name: item?.name })
       );
       expect(game.messages?.contents[0].content).contain("1d20");
       actor?.delete();
@@ -868,7 +868,7 @@ export default ({
       await waitForInput();
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        game.i18n.localize("OSE.messages.InflictsDamage")
+        game.i18n.localize("LBB.messages.InflictsDamage")
       );
       expect(game.messages?.contents[0].content).contain("1d6 + 3");
       await actor.delete();

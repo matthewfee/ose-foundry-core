@@ -1,9 +1,11 @@
-import { OSE } from "../config";
-import { OSECombatant } from "./combatant";
+import { LBB } from "../config";
+import { LBBCombatant } from "./combatant";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
-export default class OSECombatGroupSelector extends HandlebarsApplicationMixin(ApplicationV2) {
+export default class LBBCombatGroupSelector extends HandlebarsApplicationMixin(
+  ApplicationV2
+) {
   _highlighted;
 
   // ===========================================================================
@@ -16,7 +18,7 @@ export default class OSECombatGroupSelector extends HandlebarsApplicationMixin(A
     window: {
       frame: true,
       positioned: true,
-      title: "OSE.combat.SetCombatantGroups",
+      title: "LBB.combat.SetCombatantGroups",
       icon: "fa-solid fa-flag",
       controls: [],
       minimizable: false,
@@ -48,7 +50,7 @@ export default class OSECombatGroupSelector extends HandlebarsApplicationMixin(A
   /** @inheritDoc */
   async _prepareContext(options) {
     return {
-      groups: OSE.colors,
+      groups: LBB.colors,
       combatants: game.combat?.combatants || [],
     };
   }
@@ -73,7 +75,7 @@ export default class OSECombatGroupSelector extends HandlebarsApplicationMixin(A
     event.stopPropagation();
     const input = event.target as HTMLInputElement;
     if (!input?.name || !input?.value) return;
-    const combatant = game.combat?.combatants.get(input.name) as OSECombatant;
+    const combatant = game.combat?.combatants.get(input.name) as LBBCombatant;
     if (!combatant) return;
     await combatant.assignGroup(input.value);
   }
@@ -88,7 +90,7 @@ export default class OSECombatGroupSelector extends HandlebarsApplicationMixin(A
     const li = event.currentTarget as HTMLLIElement;
     const { combatantId } = li.dataset;
     if (!combatantId) return;
-    const combatant = game.combat?.combatants.get(combatantId) as OSECombatant;
+    const combatant = game.combat?.combatants.get(combatantId) as LBBCombatant;
     const token = combatant.token?.object as Token;
     if (token?.isVisible) {
       if (!token.controlled) {

@@ -7,20 +7,20 @@
   {{! Sheet Tab Navigation }}
   <nav class="sheet-tabs tabs" data-group="primary">
     {{#if isOwnerOrObserver}}
-      <a class="item" data-tab="attributes">
-        {{localize "OSE.category.attributes"}}
-      </a>
-      <a class="item" data-tab="abilities">
-        {{localize "OSE.category.abilities"}}
-      </a>
-      {{#if system.spells.enabled}}
-      <a class="item" data-tab="spells"> {{localize "OSE.category.spells"}} </a>
-      {{/if}}
-      <a class="item" data-tab="inventory">
-        {{localize "OSE.category.inventory"}}
-      </a>
+    <a class="item" data-tab="attributes">
+      {{localize "LBB.category.attributes"}}
+    </a>
+    <a class="item" data-tab="abilities">
+      {{localize "LBB.category.abilities"}}
+    </a>
+    {{#if system.spells.enabled}}
+    <a class="item" data-tab="spells"> {{localize "LBB.category.spells"}} </a>
     {{/if}}
-    <a class="item" data-tab="notes"> {{localize "OSE.category.notes"}} </a>
+    <a class="item" data-tab="inventory">
+      {{localize "LBB.category.inventory"}}
+    </a>
+    {{/if}}
+    <a class="item" data-tab="notes"> {{localize "LBB.category.notes"}} </a>
   </nav>
 
   {{! Sheet Body }}

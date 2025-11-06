@@ -94,9 +94,9 @@ export default class OseDataModelCharacterScores implements CharacterScores {
    */
   static literacyMods = {
     0: "",
-    3: "OSE.Illiterate",
-    6: "OSE.LiteracyBasic",
-    9: "OSE.Literate",
+    3: "LBB.Illiterate",
+    6: "LBB.LiteracyBasic",
+    9: "LBB.Literate",
   };
 
   /**
@@ -105,11 +105,11 @@ export default class OseDataModelCharacterScores implements CharacterScores {
    * - `int.spoken`
    */
   static spokenMods = {
-    0: "OSE.NativeBroken",
-    3: "OSE.Native",
-    13: "OSE.NativePlus1",
-    16: "OSE.NativePlus2",
-    18: "OSE.NativePlus3",
+    0: "LBB.NativeBroken",
+    3: "LBB.Native",
+    13: "LBB.NativePlus1",
+    16: "LBB.NativePlus2",
+    18: "LBB.NativePlus3",
   };
 
   static valueFromTable(table: { [str: string]: any }, val: number) {
@@ -136,7 +136,6 @@ export default class OseDataModelCharacterScores implements CharacterScores {
 
   /**
    * The constructor
-   *
    * @param {object} scores - An object containing the six primary ability scores.
    * @param {string} scores.str - The character's strength
    * @param {string} scores.int - The character's intelligence

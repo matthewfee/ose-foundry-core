@@ -6,7 +6,7 @@ import { QuenchMethods } from "../../../e2e";
 import OseDataModelWeapon from "../data-model-weapon";
 
 export const key = "ose.item.datamodel.weapon";
-export const options = { displayName: "OSE: Item: Data Model: Weapon" };
+export const options = { displayName: "LBB: Item: Data Model: Weapon" };
 
 export default ({ describe, it, expect }: QuenchMethods) => {
   describe("manualTags()", () => {
@@ -150,7 +150,7 @@ export default ({ describe, it, expect }: QuenchMethods) => {
       expect(item.autoTags[0].label).equal("");
       expect(Object.keys(item.autoTags[2]).length).equal(2);
       expect(item.autoTags[2].label).equal(
-        game.i18n.localize("OSE.saves.death.long")
+        game.i18n.localize("LBB.saves.death.long")
       );
       expect(item.autoTags[2].icon).equal("fa-skull");
     });

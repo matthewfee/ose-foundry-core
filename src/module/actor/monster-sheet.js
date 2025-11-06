@@ -1,9 +1,8 @@
 /**
  * @file The sheet class for Actors of type Monster
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseActorSheet from "./actor-sheet";
-
 
 /**
  * Extend the basic ActorSheet with some very simple modifications
@@ -11,13 +10,12 @@ import OseActorSheet from "./actor-sheet";
 export default class OseActorSheetMonster extends OseActorSheet {
   /**
    * Extend and override the default options used by the Actor Sheet
-   *
    * @returns {object} - The sheet's default options
    */
   static get defaultOptions() {
     return foundry.utils.mergeObject(super.defaultOptions, {
       classes: ["ose", "sheet", "monster", "actor"],
-      template: `${OSE.systemPath()}/templates/actors/monster-sheet.html`,
+      template: `${LBB.systemPath()}/templates/actors/monster-sheet.html`,
       width: 450,
       height: 560,
       resizable: true,
@@ -33,7 +31,6 @@ export default class OseActorSheetMonster extends OseActorSheet {
 
   /**
    * Organize and classify Owned Items for Character sheets
-   *
    * @param data
    * @private
    */
@@ -87,16 +84,16 @@ export default class OseActorSheetMonster extends OseActorSheet {
    * Monster creation helpers
    */
   async generateSave() {
-    const choices = CONFIG.OSE.monster_saves;
+    const choices = CONFIG.LBB.monster_saves;
 
     const templateData = { choices };
     const dlg = await foundry.applications.handlebars.renderTemplate(
-      `${OSE.systemPath()}/templates/actors/dialogs/monster-saves.html`,
+      `${LBB.systemPath()}/templates/actors/dialogs/monster-saves.html`,
       templateData
     );
     // Create Dialog window
     return new foundry.applications.api.DialogV2({
-      window: { title: game.i18n.localize("OSE.dialog.generateSaves") },
+      window: { title: game.i18n.localize("LBB.dialog.generateSaves") },
       position: {
         width: 250,
       },
@@ -104,7 +101,7 @@ export default class OseActorSheetMonster extends OseActorSheet {
       buttons: [
         {
           action: "ok",
-          label: game.i18n.localize("OSE.Ok"),
+          label: game.i18n.localize("LBB.Ok"),
           icon: "fas fa-check",
           default: true,
           callback: (event, button) => {
@@ -117,7 +114,7 @@ export default class OseActorSheetMonster extends OseActorSheet {
         {
           action: "cancel",
           icon: "fas fa-times",
-          label: game.i18n.localize("OSE.Cancel"),
+          label: game.i18n.localize("LBB.Cancel"),
           callback: () => {},
         },
       ],
@@ -178,8 +175,8 @@ export default class OseActorSheetMonster extends OseActorSheet {
   _cycleAttackPatterns(event) {
     const item = super._getItemFromActor(event);
     const currentColor = item.system.pattern;
-    // Attack patterns include all OSE colors and transparent
-    const colors = Object.keys(CONFIG.OSE.colors);
+    // Attack patterns include all LBB colors and transparent
+    const colors = Object.keys(CONFIG.LBB.colors);
     colors.push("transparent");
     let index = colors.indexOf(currentColor);
     if (index + 1 === colors.length) {
@@ -194,7 +191,6 @@ export default class OseActorSheetMonster extends OseActorSheet {
 
   /**
    * Activate event listeners using the prepared sheet HTML
-   *
    * @param html - {HTML}   The prepared HTML object ready to be rendered into the DOM
    */
   activateListeners(html) {

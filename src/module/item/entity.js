@@ -1,7 +1,7 @@
 /**
  * @file The system-specific Item entity, containing logic for operating on all available Item types.
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseDice from "../helpers-dice";
 
 /**
@@ -11,12 +11,12 @@ export default class OseItem extends Item {
   // Replacing default image */
   static get defaultIcons() {
     return {
-      spell: `${OSE.assetsPath}/default/spell.png`,
-      ability: `${OSE.assetsPath}/default/ability.png`,
-      armor: `${OSE.assetsPath}/default/armor.png`,
-      weapon: `${OSE.assetsPath}/default/weapon.png`,
-      item: `${OSE.assetsPath}/default/item.png`,
-      container: `${OSE.assetsPath}/default/bag.png`,
+      spell: `${LBB.assetsPath}/default/spell.png`,
+      ability: `${LBB.assetsPath}/default/ability.png`,
+      armor: `${LBB.assetsPath}/default/armor.png`,
+      weapon: `${LBB.assetsPath}/default/weapon.png`,
+      item: `${LBB.assetsPath}/default/item.png`,
+      container: `${LBB.assetsPath}/default/bag.png`,
     };
   }
 
@@ -125,7 +125,7 @@ export default class OseItem extends Item {
           {
             action: "melee",
             icon: "fas fa-fist-raised",
-            label: game.i18n.localize("OSE.Melee"),
+            label: game.i18n.localize("LBB.Melee"),
             default: true,
             callback: () => {
               this.actor.targetAttack(rollData, "melee", options);
@@ -134,7 +134,7 @@ export default class OseItem extends Item {
           {
             action: "missile",
             icon: "fas fa-bullseye",
-            label: game.i18n.localize("OSE.Missile"),
+            label: game.i18n.localize("LBB.Missile"),
             callback: () => {
               this.actor.targetAttack(rollData, "missile", options);
             },
@@ -176,8 +176,8 @@ export default class OseItem extends Item {
     };
 
     if (this.type === "spell") {
-      rollData.description = itemData.description
-    };
+      rollData.description = itemData.description;
+    }
 
     // Roll and return
     return OseDice.Roll({
@@ -186,8 +186,8 @@ export default class OseItem extends Item {
       data: rollData,
       skipDialog: true,
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.roll.formula", { label }),
-      title: game.i18n.format("OSE.roll.formula", { label }),
+      flavor: game.i18n.format("LBB.roll.formula", { label }),
+      title: game.i18n.format("LBB.roll.formula", { label }),
     });
   }
 
@@ -204,19 +204,18 @@ export default class OseItem extends Item {
       },
     });
 
-    if (itemData.roll) {
-      await this.rollFormula()
-    } else {
-      await this.show({ skipDialog: true })
-    }
+    await (itemData.roll
+      ? this.rollFormula()
+      : this.show({ skipDialog: true }));
   }
 
   _getRollTag(data) {
     if (data.roll) {
-      const roll = `${data.roll}${data.rollTarget ? CONFIG.OSE.roll_type[data.rollType] : ""
-        }${data.rollTarget ? data.rollTarget : ""}`;
+      const roll = `${data.roll}${
+        data.rollTarget ? CONFIG.LBB.roll_type[data.rollType] : ""
+      }${data.rollTarget ? data.rollTarget : ""}`;
       return {
-        label: `${game.i18n.localize("OSE.items.Roll")} ${roll}`,
+        label: `${game.i18n.localize("LBB.items.Roll")} ${roll}`,
       };
     }
   }
@@ -224,7 +223,7 @@ export default class OseItem extends Item {
   _getSaveTag(data) {
     if (data.save) {
       return {
-        label: CONFIG.OSE.saves_long[data.save],
+        label: CONFIG.LBB.saves_long[data.save],
         icon: "fa-skull",
       };
     }
@@ -258,7 +257,7 @@ export default class OseItem extends Item {
       }
 
       case "armor": {
-        tagList.push({ label: CONFIG.OSE.armor[data.type], icon: "fa-tshirt" });
+        tagList.push({ label: CONFIG.LBB.armor[data.type], icon: "fa-tshirt" });
         break;
       }
 
@@ -296,7 +295,6 @@ export default class OseItem extends Item {
    * This will automatically fill in the checkboxes for melee, slow, and missile tags, skipping the tag list.
    * If the tag has one of these special tags in parentheses (e.g. "Bulky (Slow)"), the Slow checkbox
    * will be checked, and the tag will be added to the list with the title "Bulky".
-   *
    * @param {string[]} values - The values of the tags to add.
    * @returns {Promise<OseItem|undefined>>} - The updated Document instance, or undefined if not updated
    */
@@ -321,17 +319,17 @@ export default class OseItem extends Item {
       }
       // Auto fill checkboxes
       switch (title.toLowerCase()) {
-        case CONFIG.OSE.tags.melee.toLowerCase(): {
+        case CONFIG.LBB.tags.melee.toLowerCase(): {
           newData.melee = true;
           break;
         }
 
-        case CONFIG.OSE.tags.slow.toLowerCase(): {
+        case CONFIG.LBB.tags.slow.toLowerCase(): {
           newData.slow = true;
           break;
         }
 
-        case CONFIG.OSE.tags.missile.toLowerCase(): {
+        case CONFIG.LBB.tags.missile.toLowerCase(): {
           newData.missile = true;
           break;
         }
@@ -359,7 +357,6 @@ export default class OseItem extends Item {
 
   /**
    * Remove a manual tag from the item.
-   *
    * @param {string} value - The value of the tag to remove.
    * @returns {Promise<OseItem|undefined>} - The updated Document instance, or undefined if not updated
    */
@@ -409,7 +406,6 @@ export default class OseItem extends Item {
 
   /**
    * Show the item to Chat, creating a chat card which contains follow up attack or damage roll options
-   *
    * @returns {Promise}
    */
   async show() {
@@ -427,7 +423,7 @@ export default class OseItem extends Item {
       hasDamage: this.hasDamage,
       isSpell: itemType === "spell",
       hasSave: this.hasSave,
-      config: CONFIG.OSE,
+      config: CONFIG.LBB,
     };
     templateData.rollFormula = new Roll(
       templateData.data.roll,
@@ -436,8 +432,11 @@ export default class OseItem extends Item {
     templateData.data.properties = this.system.autoTags;
 
     // Render the chat card template
-    const template = `${OSE.systemPath()}/templates/chat/item-card.html`;
-    const html = await foundry.applications.handlebars.renderTemplate(template, templateData);
+    const template = `${LBB.systemPath()}/templates/chat/item-card.html`;
+    const html = await foundry.applications.handlebars.renderTemplate(
+      template,
+      templateData
+    );
 
     // Basic chat message data
     const chatData = {
@@ -464,7 +463,6 @@ export default class OseItem extends Item {
 
   /**
    * Handle toggling the visibility of chat card content when the name is clicked
-   *
    * @param {Event} event - The originating click event
    * @private
    */
@@ -503,7 +501,7 @@ export default class OseItem extends Item {
     const item = actor.items.get(card.dataset.itemId);
     if (!item) {
       return ui.notifications.error(
-        game.i18n.format("OSE.error.itemNoLongerExistsOnActor", {
+        game.i18n.format("LBB.error.itemNoLongerExistsOnActor", {
           actorName: actor.name,
           itemId: card.dataset.itemId,
         })
@@ -531,7 +529,7 @@ export default class OseItem extends Item {
       case "save": {
         if (targets.length === 0) {
           ui.notifications.error(
-            game.i18n.localize("OSE.error.noTokenControlled")
+            game.i18n.localize("LBB.error.noTokenControlled")
           );
           return (button.disabled = false);
         }

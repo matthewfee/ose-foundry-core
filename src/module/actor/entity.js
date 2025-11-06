@@ -5,7 +5,6 @@ import OseDice from "../helpers-dice";
 
 /**
  * Used in the rollAttack function to remove zeroes from rollParts arrays
- *
  * @param {[]} arr - an array
  * @returns {[]} - an array
  */
@@ -13,7 +12,6 @@ const removeFalsyElements = (arr) =>
   arr.reduce((a, b) => (b ? [...a, b] : a), []);
 
 export default class OseActor extends Actor {
-
   static migrateData(source) {
     // Fixing missing img
     if (source?.img === "") {
@@ -94,7 +92,7 @@ export default class OseActor extends Actor {
     }).then(() => {
       const speaker = ChatMessage.getSpeaker({ actor: this });
       ChatMessage.create({
-        content: game.i18n.format("OSE.messages.GetExperience", {
+        content: game.i18n.format("LBB.messages.GetExperience", {
           name: this.name,
           value: modified,
         }),
@@ -139,7 +137,7 @@ export default class OseActor extends Actor {
     // Compute saves
     let saves = {};
     for (let i = 0; i <= hd; i++) {
-      const tmp = CONFIG.OSE.monster_saves[i];
+      const tmp = CONFIG.LBB.monster_saves[i];
       if (tmp) {
         saves = tmp;
       }
@@ -147,9 +145,9 @@ export default class OseActor extends Actor {
 
     // Compute Thac0
     let thac0 = 20;
-    Object.keys(CONFIG.OSE.monster_thac0).forEach((k) => {
+    Object.keys(CONFIG.LBB.monster_thac0).forEach((k) => {
       if (hd < parseInt(k)) return;
-      thac0 = CONFIG.OSE.monster_thac0[k];
+      thac0 = CONFIG.LBB.monster_thac0[k];
     });
 
     this.update({
@@ -185,7 +183,7 @@ export default class OseActor extends Actor {
   }
 
   rollSave(save, options = {}) {
-    const label = game.i18n.localize(`OSE.saves.${save}.long`);
+    const label = game.i18n.localize(`LBB.saves.${save}.long`);
     const rollParts = ["1d20"];
     const actorData = this.system;
     const actorType = this.type;
@@ -197,7 +195,7 @@ export default class OseActor extends Actor {
         target: actorData.saves[save].value,
         magic: actorType === "character" ? actorData.scores.wis.mod : 0,
       },
-      details: game.i18n.format("OSE.roll.details.save", { save: label }),
+      details: game.i18n.format("LBB.roll.details.save", { save: label }),
     };
 
     const rollMethod =
@@ -210,8 +208,8 @@ export default class OseActor extends Actor {
       data,
       skipDialog: options.fastForward || skipRollDialogCheck(options.event),
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.roll.save", { save: label }),
-      title: game.i18n.format("OSE.roll.save", { save: label }),
+      flavor: game.i18n.format("LBB.roll.save", { save: label }),
+      title: game.i18n.format("LBB.roll.save", { save: label }),
       chatMessage: options.chatMessage,
     });
   }
@@ -236,13 +234,13 @@ export default class OseActor extends Actor {
       data,
       skipDialog: true,
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.localize("OSE.roll.morale"),
-      title: game.i18n.localize("OSE.roll.morale"),
+      flavor: game.i18n.localize("LBB.roll.morale"),
+      title: game.i18n.localize("LBB.roll.morale"),
     });
   }
 
   rollLoyalty(options = {}) {
-    const label = game.i18n.localize("OSE.roll.loyalty");
+    const label = game.i18n.localize("LBB.roll.loyalty");
     const rollParts = ["2d6"];
 
     const actorData = this.system;
@@ -275,19 +273,19 @@ export default class OseActor extends Actor {
       roll: {
         type: "table",
         table: {
-          2: game.i18n.format("OSE.reaction.Hostile", {
+          2: game.i18n.format("LBB.reaction.Hostile", {
             name: this.name,
           }),
-          3: game.i18n.format("OSE.reaction.Unfriendly", {
+          3: game.i18n.format("LBB.reaction.Unfriendly", {
             name: this.name,
           }),
-          6: game.i18n.format("OSE.reaction.Neutral", {
+          6: game.i18n.format("LBB.reaction.Neutral", {
             name: this.name,
           }),
-          9: game.i18n.format("OSE.reaction.Indifferent", {
+          9: game.i18n.format("LBB.reaction.Indifferent", {
             name: this.name,
           }),
-          12: game.i18n.format("OSE.reaction.Friendly", {
+          12: game.i18n.format("LBB.reaction.Friendly", {
             name: this.name,
           }),
         },
@@ -301,8 +299,8 @@ export default class OseActor extends Actor {
       data,
       skipDialog: options.fastForward || skipRollDialogCheck(options.event),
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.localize("OSE.reaction.check"),
-      title: game.i18n.localize("OSE.reaction.check"),
+      flavor: game.i18n.localize("LBB.reaction.check"),
+      title: game.i18n.localize("LBB.reaction.check"),
     });
   }
 
@@ -313,7 +311,7 @@ export default class OseActor extends Actor {
 
     const actorData = this.system;
 
-    const label = game.i18n.localize(`OSE.scores.${score}.long`);
+    const label = game.i18n.localize(`LBB.scores.${score}.long`);
     const rollParts = ["1d20"];
 
     const data = {
@@ -323,7 +321,7 @@ export default class OseActor extends Actor {
         target: actorData.scores[score].value,
       },
 
-      details: game.i18n.format("OSE.roll.details.attribute", {
+      details: game.i18n.format("LBB.roll.details.attribute", {
         score: label,
       }),
     };
@@ -335,8 +333,8 @@ export default class OseActor extends Actor {
       data,
       skipDialog: options.fastForward || skipRollDialogCheck(options.event),
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.roll.attribute", { attribute: label }),
-      title: game.i18n.format("OSE.roll.attribute", { attribute: label }),
+      flavor: game.i18n.format("LBB.roll.attribute", { attribute: label }),
+      title: game.i18n.format("LBB.roll.attribute", { attribute: label }),
       chatMessage: options.chatMessage,
     });
   }
@@ -346,7 +344,7 @@ export default class OseActor extends Actor {
 
     const actorData = this.system;
 
-    const label = game.i18n.localize(`OSE.roll.hd`);
+    const label = game.i18n.localize(`LBB.roll.hd`);
     let rollParts = [actorData.hp.hd];
 
     if (actorType === "character") {
@@ -409,8 +407,8 @@ export default class OseActor extends Actor {
       data,
       skipDialog: true,
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.roll.appearing", { type: label }),
-      title: game.i18n.format("OSE.roll.appearing", { type: label }),
+      flavor: game.i18n.format("LBB.roll.appearing", { type: label }),
+      title: game.i18n.format("LBB.roll.appearing", { type: label }),
     });
   }
 
@@ -419,7 +417,7 @@ export default class OseActor extends Actor {
     if (actorType !== "character") return;
     const actorData = this.system;
 
-    const label = game.i18n.localize(`OSE.exploration.${expl}.long`);
+    const label = game.i18n.localize(`LBB.exploration.${expl}.long`);
     const rollParts = ["1d6"];
 
     const data = {
@@ -429,7 +427,7 @@ export default class OseActor extends Actor {
         target: actorData.exploration[expl],
         blindroll: true,
       },
-      details: game.i18n.format("OSE.roll.details.exploration", {
+      details: game.i18n.format("LBB.roll.details.exploration", {
         expl: label,
       }),
     };
@@ -441,8 +439,8 @@ export default class OseActor extends Actor {
       data,
       skipDialog: options.fastForward || skipRollDialogCheck(options.event),
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.roll.exploration", { exploration: label }),
-      title: game.i18n.format("OSE.roll.exploration", { exploration: label }),
+      flavor: game.i18n.format("LBB.roll.exploration", { exploration: label }),
+      title: game.i18n.format("LBB.roll.exploration", { exploration: label }),
     });
   }
 
@@ -476,8 +474,8 @@ export default class OseActor extends Actor {
       data: rollData,
       skipDialog: true,
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: `${attData.label} - ${game.i18n.localize("OSE.Damage")}`,
-      title: `${attData.label} - ${game.i18n.localize("OSE.Damage")}`,
+      flavor: `${attData.label} - ${game.i18n.localize("LBB.Damage")}`,
+      title: `${attData.label} - ${game.i18n.localize("LBB.Damage")}`,
     });
   }
 
@@ -497,7 +495,6 @@ export default class OseActor extends Actor {
 
   /**
    * Constructs the attack roll formula for an attack
-   *
    * @param {object} attData - the attack data
    * @param {OseItem} attData.item - the item being used in the attack
    * @param {OseActor} attData.actor - this actor (at least it should be!)
@@ -513,10 +510,10 @@ export default class OseActor extends Actor {
     const data = this.system;
 
     const label = attData.item
-      ? game.i18n.format("OSE.roll.attacksWith", {
+      ? game.i18n.format("LBB.roll.attacksWith", {
           name: attData.item.name,
         })
-      : game.i18n.format("OSE.roll.attacks", {
+      : game.i18n.format("LBB.roll.attacks", {
           name: this.name,
         });
 
@@ -526,10 +523,17 @@ export default class OseActor extends Actor {
     ]);
 
     // Weapon Damage Bonus
-    const globalIgnoreAttackBonusOnDamageRoll = game.settings.get(game.system.id, "ignoreAttackBonusOnDamageRoll");
+    const globalIgnoreAttackBonusOnDamageRoll = game.settings.get(
+      game.system.id,
+      "ignoreAttackBonusOnDamageRoll"
+    );
 
     // Global and per-actor flag to ignore bonus dmg are set
-    if (!globalIgnoreAttackBonusOnDamageRoll && !this.system.config?.ignoreBonusDamage && attData.item?.system?.bonus)
+    if (
+      !globalIgnoreAttackBonusOnDamageRoll &&
+      !this.system.config?.ignoreBonusDamage &&
+      attData.item?.system?.bonus
+    )
       dmgParts.push(attData.item?.system?.bonus);
 
     const rollParts = ["1d20"];

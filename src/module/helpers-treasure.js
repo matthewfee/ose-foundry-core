@@ -1,7 +1,7 @@
 /**
  * @file Helper functions related to treasure table rolls
  */
-import { OSE } from "./config";
+import { LBB } from "./config";
 
 // eslint-disable-next-line import/prefer-default-export
 export const augmentTable = (table, html) => {
@@ -37,7 +37,9 @@ export const augmentTable = (table, html) => {
   rangeFields.forEach((el) => {
     el.style.display = "none";
   });
-  const normalizeResults = html.querySelector("button[data-action=normalizeResults]");
+  const normalizeResults = html.querySelector(
+    "button[data-action=normalizeResults]"
+  );
   if (normalizeResults) {
     normalizeResults.remove();
   }
@@ -61,10 +63,12 @@ export const augmentTable = (table, html) => {
   rollButton.className = "roll-treasure";
   rollButton.type = "button";
   rollButton.innerHTML = `<i class="fas fa-gem"></i> ${game.i18n.localize(
-    "OSE.table.treasure.roll"
+    "LBB.table.treasure.roll"
   )}`;
 
-  const footerRoll = html.querySelector(".form-footer [data-action='drawResult']");
+  const footerRoll = html.querySelector(
+    ".form-footer [data-action='drawResult']"
+  );
   footerRoll.replaceWith(rollButton);
 
   rollButton.addEventListener("click", (ev) => {
@@ -90,10 +94,16 @@ async function drawTreasure(table, data) {
         const text = await r.getHTML();
         data.treasure[r.id] = {
           img: r.img,
-          text: await foundry.applications.ux.TextEditor.implementation.enrichHTML(text, { async: true }),
+          text: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+            text,
+            { async: true }
+          ),
         };
         const parsedUuid = foundry.utils.parseUuid(r.documentUuid);
-        const documentCollection = parsedUuid?.collection?.metadata?.id ?? parsedUuid?.documentType ?? "";
+        const documentCollection =
+          parsedUuid?.collection?.metadata?.id ??
+          parsedUuid?.documentType ??
+          "";
         if (
           r.type === CONST.TABLE_RESULT_TYPES.DOCUMENT &&
           documentCollection === "RollTable"
@@ -102,12 +112,12 @@ async function drawTreasure(table, data) {
           await drawTreasure(embeddedTable, data.treasure[r.id]);
         }
       }
-    };
+    }
   } else {
     const { results } = await table.roll();
     for (const s of results) {
       data.treasure[s.id] = { img: s.img, text: await s.getHTML() };
-    };
+    }
   }
   return data;
 }
@@ -138,9 +148,9 @@ export async function rollTreasure(table, options = {}) {
     });
   }
 
-  await new Promise(resolve => requestAnimationFrame(resolve));
+  await new Promise((resolve) => requestAnimationFrame(resolve));
   const html = await foundry.applications.handlebars.renderTemplate(
-    `${OSE.systemPath()}/templates/chat/roll-treasure.html`,
+    `${LBB.systemPath()}/templates/chat/roll-treasure.html`,
     templateData
   );
 

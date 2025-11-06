@@ -21,7 +21,7 @@ We don't always have the time and resources to help everyone personally, so we w
 
 ## Become a translation contributor
 
-UFT uses a [Crowdin project][crowdin project] to collect translation contributions. A free Crowdin account is required. You will be able to sign up for the "Unofficial OSE" project on your own and immediately start contributing (obsolete name, but the project is still in use).
+UFT uses a [Crowdin project][crowdin project] to collect translation contributions. A free Crowdin account is required. You will be able to sign up for the "Unofficial LBB" project on your own and immediately start contributing (obsolete name, but the project is still in use).
 
 ### Adding new translation strings
 
@@ -29,7 +29,7 @@ Crowdin provides [detailed instructions][crowdin docs for translators] for new t
 
 ### Requesting a language that is not listed
 
-By default, only the top 30 languages by number of speakers are listed in Crowdin. If you want to contribute translations for a new language, first make sure that Foundry VTT already has a ["core" translation module][core translation] for that language, otherwise you won't be able to use OSE translations in that language. Then contact the Crowdin project administrator, who will notify you when the new language is added to the project.
+By default, only the top 30 languages by number of speakers are listed in Crowdin. If you want to contribute translations for a new language, first make sure that Foundry VTT already has a ["core" translation module][core translation] for that language, otherwise you won't be able to use LBB translations in that language. Then contact the Crowdin project administrator, who will notify you when the new language is added to the project.
 
 ## Become a user researcher
 
@@ -43,27 +43,27 @@ A user experience designer will scrap together
 
 ### Contributing graphical interface designs
 
-UFT has accounts on both Penpot and 
+UFT has accounts on both Penpot and
 
 ## Become a documentation contributor
 
-We are transitioning to a double-pronged documentation approach: 
+We are transitioning to a double-pronged documentation approach:
 
 1. User help, provided to gamemasters and players who need an extra push into getting started or finding their way around a UFT game system.
 1. Contributor help, provided to contributors of the game system (especially new contributors) who often need guidance to remember how to contribute to the project as a whole.
 
 In each of these cases, there are multiple needs being served:
 
-* Gamemaster or player who wants to be guided inside of Foundry itself (with the help of the Tours system)
-* Gamemaster or player who wants to read or reference a document to find out if/how to do something (such as a user docs webpage)
-* Code author who needs to remember what a specific function or code file does (in-line comments, docs webpage)
-* Other type of contributor who needs guidance on contribution steps or third-party webapps they need to use (markdown files inside the project, contributor docs webpage)
+- Gamemaster or player who wants to be guided inside of Foundry itself (with the help of the Tours system)
+- Gamemaster or player who wants to read or reference a document to find out if/how to do something (such as a user docs webpage)
+- Code author who needs to remember what a specific function or code file does (in-line comments, docs webpage)
+- Other type of contributor who needs guidance on contribution steps or third-party webapps they need to use (markdown files inside the project, contributor docs webpage)
 
 ## Join the welcome brigade
 
 ## Become a code contributor
 
-This guide should help you get the UFT development environment completely 
+This guide should help you get the UFT development environment completely
 
 ### Developer Environment Installation
 
@@ -91,11 +91,11 @@ Prerequisites: Node.js (v16 is recommended), a familiarity with command Foundry 
    ```
 
 1. In your command line, run `npm run link`. A new system should now appear in your systems directory (or directories) but it doesn't yet run any code.
-1. In your command line, run `npm run build` (build once) or `npm run build:watch` (build continuously, whenever a change is saved). You now have a working copy of OSE's developer build. You should be able to install releases of `ose` alongside this build.
+1. In your command line, run `npm run build` (build once) or `npm run build:watch` (build continuously, whenever a change is saved). You now have a working copy of LBB's developer build. You should be able to install releases of `ose` alongside this build.
 
 ### Addendum: Git for Beginners
 
-Many contributors to Unofficial OSE on Foundry VTT are inexperienced with git. GitHub provides their [quickstart tutorial](https://docs.github.com/en/get-started/quickstart/hello-world) which we recommend as a first step toward becoming an OSE Contributor.
+Many contributors to Unofficial LBB on Foundry VTT are inexperienced with git. GitHub provides their [quickstart tutorial](https://docs.github.com/en/get-started/quickstart/hello-world) which we recommend as a first step toward becoming an LBB Contributor.
 
 Here are some next steps to get started on your first code contribution.
 
@@ -106,7 +106,7 @@ Here are some next steps to get started on your first code contribution.
 
 ## Troubleshooting
 
-To ask for a hand to help onboard you before making your first contribution to this repo, I recommend joining our [Unofficial OSE on Foundry VTT Discord server](https://discord.gg/qGrxRK2yD5).
+To ask for a hand to help onboard you before making your first contribution to this repo, I recommend joining our [Unofficial LBB on Foundry VTT Discord server](https://discord.gg/qGrxRK2yD5).
 
 ### Errors from `node gyp` when running `npm i` on Windows.
 
@@ -128,9 +128,9 @@ You will need to `npm i` occasionally as we put out updates to the build process
 
 Repeat contributors may ask via Discord direct message (@corporat#1282) or email (ose@vtt.red) to be added to a list of people who are interested in referrals for contract work.
 
-## Addendum: Multiple Builds of OSE in the same Foundry VTT installation
+## Addendum: Multiple Builds of LBB in the same Foundry VTT installation
 
-The maintainer of this repository has three versions of OSE installed in any given version of Foundry VTT. And 2 or 3 versions of Foundry VTT installed at any given time. Their home directory looks something like this.
+The maintainer of this repository has three versions of LBB installed in any given version of Foundry VTT. And 2 or 3 versions of Foundry VTT installed at any given time. Their home directory looks something like this.
 
 ```console
 ~/

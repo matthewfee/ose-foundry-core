@@ -45,7 +45,7 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel {
   get #missileTag() {
     if (!this.missile) return null;
     return [
-      CONFIG.OSE.auto_tags.missile,
+      CONFIG.LBB.auto_tags.missile,
       {
         label: `${this.range.short}/${this.range.medium}/${this.range.long}`,
         icon: "fa-bullseye",
@@ -55,19 +55,19 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel {
 
   get #meleeTag() {
     if (!this.melee) return null;
-    return CONFIG.OSE.auto_tags.melee;
+    return CONFIG.LBB.auto_tags.melee;
   }
 
   get #slowTag() {
     if (!this.slow) return null;
-    return CONFIG.OSE.auto_tags.slow;
+    return CONFIG.LBB.auto_tags.slow;
   }
 
   get #saveTag() {
     if (!this.save) return null;
 
     return {
-      label: CONFIG.OSE.saves_long[this.save],
+      label: CONFIG.LBB.saves_long[this.save],
       icon: "fa-skull",
     };
   }
@@ -76,14 +76,13 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel {
     if (!this.tags) return null;
 
     const tagNames = new Set(
-      Object.values(CONFIG.OSE.auto_tags).map(({ label }) => label)
+      Object.values(CONFIG.LBB.auto_tags).map(({ label }) => label)
     );
     return this.tags.filter(({ value }) => !tagNames.has(value));
   }
 
   /**
    * Icons that display in the inventory grid's weapon row, under "Qualities"
-   *
    * @returns {Array} - An array of qualities that display in the "Qualities" column on an Actor's Inventory sheet
    */
   get qualities() {
@@ -99,7 +98,7 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel {
   }
 
   get autoTags() {
-    const tagNames = Object.values(CONFIG.OSE.auto_tags);
+    const tagNames = Object.values(CONFIG.LBB.auto_tags);
 
     const autoTags = this.tags.map(({ value }) =>
       tagNames.find(({ label }) => value === label)

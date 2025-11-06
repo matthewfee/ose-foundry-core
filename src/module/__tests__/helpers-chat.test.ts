@@ -13,7 +13,7 @@ const { applyChatCardDamage } = functionsForTesting;
 
 export const key = "ose.helpers.chat";
 export const options = {
-  displayName: "OSE: Helpers: Chat",
+  displayName: "LBB: Helpers: Chat",
 };
 
 export default ({ describe, it, before, after, expect }: QuenchMethods) => {

@@ -6,14 +6,14 @@
         <input name="name" type="text" value="{{name}}" placeholder="Name" />
       </h1>
       <ol class="tag-list">
-          {{#each @root.system.tags as |tag|}}
-          <li class="tag" title="{{tag.title}}" data-tag="{{tag.value}}">
-            <span>{{tag.value}}</span>
-            <a class="tag-delete"><i class="fas fa-times"></i></a>
-          </li>
-          {{/each}}
-        </ol>
-    </div>  
+        {{#each @root.system.tags as |tag|}}
+        <li class="tag" title="{{tag.title}}" data-tag="{{tag.value}}">
+          <span>{{tag.value}}</span>
+          <a class="tag-delete"><i class="fas fa-times"></i></a>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
   </header>
   <section class="sheet-body">
     <div class="flexrow">
@@ -23,13 +23,13 @@
             <input
               type="text"
               data-action="add-tag"
-              title="{{localize 'OSE.items.typeTag'}}"
-              placeholder="{{localize 'OSE.items.enterTag'}}"
+              title="{{localize 'LBB.items.typeTag'}}"
+              placeholder="{{localize 'LBB.items.enterTag'}}"
             />
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.ArmorAC'}}</label>
+          <label>{{localize 'LBB.items.ArmorAC'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -40,7 +40,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.ArmorAAC'}}</label>
+          <label>{{localize 'LBB.items.ArmorAAC'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -51,7 +51,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.armor.type'}}</label>
+          <label>{{localize 'LBB.armor.type'}}</label>
           <div class="form-fields">
             <select name="system.type">
               <option value=""></option>
@@ -60,7 +60,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.Cost'}}</label>
+          <label>{{localize 'LBB.items.Cost'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -72,7 +72,7 @@
         </div>
         {{#unless (eq @root.config.encumbrance 'itembased')}}
         <div class="form-group">
-          <label>{{localize 'OSE.items.Weight'}}</label>
+          <label>{{localize 'LBB.items.Weight'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -84,8 +84,11 @@
         </div>
         {{else}}
         <div class="form-group">
-          <label data-tooltip aria-label="{{localize 'OSE.items.ItemBasedEncumbranceLong'}}">
-            {{localize 'OSE.items.ItemBasedEncumbrance'}}
+          <label
+            data-tooltip
+            aria-label="{{localize 'LBB.items.ItemBasedEncumbranceLong'}}"
+          >
+            {{localize 'LBB.items.ItemBasedEncumbrance'}}
           </label>
           <div class="form-fields">
             <input
@@ -99,8 +102,8 @@
         {{/unless}}
       </div>
       <div class="description">
-        {{editor enriched.description target="system.description"
-        button=true owner=owner editable=editable async=true engine="prosemirror"}}
+        {{editor enriched.description target="system.description" button=true
+        owner=owner editable=editable async=true engine="prosemirror"}}
       </div>
     </div>
   </section>

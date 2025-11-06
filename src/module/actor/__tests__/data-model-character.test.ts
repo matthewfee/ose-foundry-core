@@ -12,7 +12,7 @@ import OseDataModelCharacter from "../data-model-character";
 import OseDataModelCharacterScores from "../data-model-classes/data-model-character-scores";
 
 export const key = "ose.actor.datamodel.character";
-export const options = { displayName: "OSE: Actor: Data Model: Character" };
+export const options = { displayName: "LBB: Actor: Data Model: Character" };
 
 const createMockActor = () => createMockActorKey("character", {}, key);
 
@@ -68,8 +68,8 @@ export default ({ describe, it, expect, after, before }: QuenchMethods) => {
       expect(actor?.system.encumbrance.value).not.undefined;
       expect(actor?.system.encumbrance.max).not.undefined;
       expect(actor?.system.encumbrance.steps).not.undefined;
-      //expect(actor?.system.encumbrance.atQuarterEncumbered).not.undefined;
-      //expect(actor?.system.encumbrance.atEighthEncumbered).not.undefined;
+      // expect(actor?.system.encumbrance.atQuarterEncumbered).not.undefined;
+      // expect(actor?.system.encumbrance.atEighthEncumbered).not.undefined;
     });
 
     it("has movement", async () => {
@@ -602,16 +602,19 @@ export default ({ describe, it, expect, after, before }: QuenchMethods) => {
 
       it(`returns all ${getter} except ones in container`, async () => {
         switch (getter) {
-          case "abilities":
+          case "abilities": {
             // Abilities are not stored in containers
             return;
+          }
 
-          case "spellList":
+          case "spellList": {
             // Spells are not stored in containers
             return;
+          }
 
-          default:
+          default: {
             break;
+          }
         }
 
         const actor = await createMockActor();
@@ -779,7 +782,7 @@ export default ({ describe, it, expect, after, before }: QuenchMethods) => {
       });
 
       it("returns correctly with dex mod init set", async () => {
-        // See the Ability Scores section in the OSE SRD for how dexterity affects initiative
+        // See the Ability Scores section in the LBB SRD for how dexterity affects initiative
         dataModel.scores.dex = { value: 18 };
         expect(dataModel.init).equal(2);
         dataModel.scores.dex = { value: 9 };

@@ -17,7 +17,7 @@ import {
 import OseItem from "../entity";
 
 export const key = "ose.item.entity";
-export const options = { displayName: "OSE: Item: Entity" };
+export const options = { displayName: "LBB: Item: Entity" };
 
 const createMockActor = async (data: object = {}) =>
   createMockActorKey("character", data, key);
@@ -93,7 +93,7 @@ export default ({
       expect(getActiveNotifications().map((li) => li?.textContent?.trim()))
         .to.be.an("array")
         .that.includes(
-          'OseItem validation errors:\n  name: may not be undefined'
+          "OseItem validation errors:\n  name: may not be undefined"
         );
       await ui.notifications?.clear();
     });
@@ -103,7 +103,7 @@ export default ({
       expect(getActiveNotifications().map((li) => li?.textContent?.trim()))
         .to.be.an("array")
         .that.includes(
-          'OseItem validation errors:\n  type: may not be undefined'
+          "OseItem validation errors:\n  type: may not be undefined"
         );
       await ui.notifications?.clear();
     });
@@ -311,9 +311,9 @@ export default ({
 
     // Boolean tags
     const booleanTags = new Set([
-      CONFIG.OSE.tags.melee,
-      CONFIG.OSE.tags.slow,
-      CONFIG.OSE.tags.missile,
+      CONFIG.LBB.tags.melee,
+      CONFIG.LBB.tags.slow,
+      CONFIG.LBB.tags.missile,
     ]);
 
     booleanTags.forEach((t) => {
@@ -322,8 +322,8 @@ export default ({
         await pushManualTag(item, t);
         testSystemBooleans(item, {
           melee: true,
-          slow: t === CONFIG.OSE.tags.slow,
-          missile: t === CONFIG.OSE.tags.missile,
+          slow: t === CONFIG.LBB.tags.slow,
+          missile: t === CONFIG.LBB.tags.missile,
         });
         item.delete();
       });
@@ -332,8 +332,8 @@ export default ({
         await pushManualTag(item, t.toUpperCase());
         testSystemBooleans(item, {
           melee: true,
-          slow: t.toLowerCase() === CONFIG.OSE.tags.slow.toLowerCase(),
-          missile: t.toLowerCase() === CONFIG.OSE.tags.missile.toLowerCase(),
+          slow: t.toLowerCase() === CONFIG.LBB.tags.slow.toLowerCase(),
+          missile: t.toLowerCase() === CONFIG.LBB.tags.missile.toLowerCase(),
         });
         item.delete();
       });
@@ -346,8 +346,8 @@ export default ({
         });
         testSystemBooleans(item, {
           melee: true,
-          slow: t === CONFIG.OSE.tags.slow,
-          missile: t === CONFIG.OSE.tags.missile,
+          slow: t === CONFIG.LBB.tags.slow,
+          missile: t === CONFIG.LBB.tags.missile,
         });
         item.delete();
       });
@@ -360,8 +360,8 @@ export default ({
         });
         testSystemBooleans(item, {
           melee: true,
-          slow: t.toLowerCase() === CONFIG.OSE.tags.slow.toLowerCase(),
-          missile: t.toLowerCase() === CONFIG.OSE.tags.missile.toLowerCase(),
+          slow: t.toLowerCase() === CONFIG.LBB.tags.slow.toLowerCase(),
+          missile: t.toLowerCase() === CONFIG.LBB.tags.missile.toLowerCase(),
         });
         item.delete();
       });
@@ -411,7 +411,7 @@ export default ({
     });
     it("Missile weapon has ranges applied", async () => {
       const item: OseItem = await createWorldTestItem("weapon");
-      await item.pushManualTag([CONFIG.OSE.tags.missile]);
+      await item.pushManualTag([CONFIG.LBB.tags.missile]);
       assert(item.system.missile);
       const tagList = item.getAutoTagList();
       expect(tagList.length).equal(2);

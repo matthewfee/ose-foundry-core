@@ -24,7 +24,7 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel {
   get #rollTag() {
     if (!this.roll) return null;
 
-    const rollLabel = game.i18n.localize("OSE.items.Roll");
+    const rollLabel = game.i18n.localize("LBB.items.Roll");
 
     const rollFormula = OseTags.rollTagFormula({
       actor: this.parent?.actor,
@@ -40,7 +40,7 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel {
     if (!this.save) return null;
 
     return {
-      label: CONFIG.OSE.saves_long[this.save],
+      label: CONFIG.LBB.saves_long[this.save],
       icon: "fa-skull",
     };
   }

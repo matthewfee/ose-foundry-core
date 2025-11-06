@@ -1,7 +1,7 @@
 /**
  * @file The Character Creator application
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseDice from "../helpers-dice";
 
 export default class OseCharacterCreator extends FormApplication {
@@ -9,7 +9,7 @@ export default class OseCharacterCreator extends FormApplication {
     const options = super.defaultOptions;
     options.classes = ["ose", "dialog", "creator"];
     options.id = "character-creator";
-    options.template = `${OSE.systemPath()}/templates/actors/dialogs/character-creation.html`;
+    options.template = `${LBB.systemPath()}/templates/actors/dialogs/character-creation.html`;
     options.width = 235;
     options.submitOnClose = false;
     return options;
@@ -19,24 +19,22 @@ export default class OseCharacterCreator extends FormApplication {
 
   /**
    * Add the Entity name into the window title
-   *
    * @type {string}
    */
   get title() {
-    return `${this.object.name}: ${game.i18n.localize("OSE.dialog.generator")}`;
+    return `${this.object.name}: ${game.i18n.localize("LBB.dialog.generator")}`;
   }
 
   /* -------------------------------------------- */
 
   /**
    * Construct and return the data object used to render the HTML template for this form application.
-   *
    * @returns {object} - Render data for the form application
    */
   getData() {
     const data = foundry.utils.deepClone(this.object);
     data.user = game.user;
-    data.config = CONFIG.OSE;
+    data.config = CONFIG.LBB;
     this.counters = {
       str: 0,
       wis: 0,
@@ -96,7 +94,7 @@ export default class OseCharacterCreator extends FormApplication {
     const label =
       score === "gold"
         ? "Gold"
-        : game.i18n.localize(`OSE.scores.${score}.long`);
+        : game.i18n.localize(`LBB.scores.${score}.long`);
     const rollParts = ["3d6"];
     const data = {
       roll: {},
@@ -112,11 +110,11 @@ export default class OseCharacterCreator extends FormApplication {
       data,
       skipDialog: true,
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.dialog.generateScore", {
+      flavor: game.i18n.format("LBB.dialog.generateScore", {
         score: label,
         count: this.counters[score],
       }),
-      title: game.i18n.format("OSE.dialog.generateScore", {
+      title: game.i18n.format("LBB.dialog.generateScore", {
         score: label,
         count: this.counters[score],
       }),
@@ -176,14 +174,14 @@ export default class OseCharacterCreator extends FormApplication {
     // Gather scores
     const speaker = ChatMessage.getSpeaker({ actor: this.object.actor });
     const templateData = {
-      config: CONFIG.OSE,
+      config: CONFIG.LBB,
       scores: this.scores,
-      title: game.i18n.localize("OSE.dialog.generator"),
+      title: game.i18n.localize("LBB.dialog.generator"),
       stats: this.object.stats,
       gold: this.gold,
     };
     const content = await foundry.applications.handlebars.renderTemplate(
-      `${OSE.systemPath()}/templates/chat/roll-creation.html`,
+      `${LBB.systemPath()}/templates/chat/roll-creation.html`,
       templateData
     );
 
@@ -194,9 +192,9 @@ export default class OseCharacterCreator extends FormApplication {
 
     // Generate gold
     const itemData = {
-      name: game.i18n.localize("OSE.items.gp.short"),
+      name: game.i18n.localize("LBB.items.gp.short"),
       type: "item",
-      img: `${OSE.assetsPath}/gold.png`,
+      img: `${LBB.assetsPath}/gold.png`,
       system: {
         treasure: true,
         cost: 1,
@@ -211,7 +209,6 @@ export default class OseCharacterCreator extends FormApplication {
 
   /**
    * This method is called upon form submission after form data is validated
-   *
    * @param {Event} event - The initial triggering submission event
    * @param {object} formData - The object of validated form data with which to update the object
    * @private

@@ -2,6 +2,8 @@
  * @file Contains tests for dragging and dropping items to and from Actor Sheet.
  */
 // eslint-disable-next-line prettier/prettier
+import OseItem from "../../../item/entity";
+
 import { QuenchMethods } from "../../../../e2e";
 import {
   cleanUpActorsByKey,
@@ -14,12 +16,11 @@ import {
   itemTypes,
   waitForInput, // eslint-disable-next-line prettier/prettier
 } from "../../../../e2e/testUtils";
-import OseItem from "../../../item/entity";
 import OseActor from "../../entity";
 
 export const key = "ose.actor.sheet.e2e.dragndrop";
 export const options = {
-  displayName: "OSE: Actor: Sheet E2E Drag'n'Drop",
+  displayName: "LBB: Actor: Sheet E2E Drag'n'Drop",
   preSelected: true,
 };
 
@@ -99,7 +100,10 @@ export default ({
       expect(itemElement).not.null;
 
       const event = executeDrag(itemElement);
-      const parsedData = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+      const parsedData =
+        foundry.applications.ux.TextEditor.implementation.getDragEventData(
+          event
+        );
       expect(Object.keys(parsedData)).contain("item");
     });
 

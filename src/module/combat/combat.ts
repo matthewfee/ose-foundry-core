@@ -1,27 +1,26 @@
 /**
  * @file System-level modifications to the way combat works
  */
-import { OSE } from "../config";
-import OSECombatGroupSelector from "./combat-set-groups";
+import { LBB } from "../config";
+import LBBCombatGroupSelector from "./combat-set-groups";
 
 export const actionGroups = {
-  slow: "OSE.items.Slow",
-  cast: "OSE.spells.Cast",
+  slow: "LBB.items.Slow",
+  cast: "LBB.spells.Cast",
 };
 
 /**
  * An extension of Foundry's Combat class that implements initiative for individual combatants.
- *
  * @todo Use a single chat card for rolling group initiative
  */
-export class OSECombat extends foundry.documents.Combat {
+export class LBBCombat extends foundry.documents.Combat {
   static FORMULA = "1d6 + @init";
 
   static GROUP_FORMULA = "1d6";
 
   static get GROUPS() {
     return {
-      ...OSE.colors,
+      ...LBB.colors,
       ...Object.entries(actionGroups).reduce((acc, [key, value]) => {
         (acc as Record<string, string>)[key] = game.i18n.localize(value);
         return acc;
@@ -39,7 +38,6 @@ export class OSECombat extends foundry.documents.Combat {
 
   /**
    * Returns whether the combat is using group initiative.
-   *
    * @returns {boolean} True if the combat is using group initiative, false otherwise.
    */
   get isGroupInitiative(): boolean {
@@ -52,11 +50,10 @@ export class OSECombat extends foundry.documents.Combat {
 
   /**
    * Roll initiative for all combatants.
-   *
    * @param {object} [options={}] - Additional options which modify how initiative rolls are created or presented.
    * @param {boolean} [options.excludeAlreadyRolled=false] - If true, exclude combatants that have already rolled initiative.
    * @param {boolean} [options.updateTurn=false] - Update the Combat turn after adding new initiative scores to
-   *                                               keep the turn on the same Combatant.
+   * keep the turn on the same Combatant.
    * @private
    */
   async #rollAbsolutelyEveryone({
@@ -64,8 +61,8 @@ export class OSECombat extends foundry.documents.Combat {
     updateTurn = false,
   } = {}) {
     const formula = this.isGroupInitiative
-      ? OSECombat.GROUP_FORMULA
-      : OSECombat.FORMULA;
+      ? LBBCombat.GROUP_FORMULA
+      : LBBCombat.FORMULA;
 
     await this.rollInitiative(
       this.combatants
@@ -83,11 +80,10 @@ export class OSECombat extends foundry.documents.Combat {
   /**
    * Reroll initiative for all combatants.
    * If the initiative type is set to "group", reroll initiative for each group.
-   *
    * @param {object} [options={}] - Additional options which modify how initiative rolls are created or presented.
    * @param {boolean} [options.excludeAlreadyRolled=false] - If true, exclude combatants that have already rolled initiative.
    * @param {boolean} [options.updateTurn=false] - Update the Combat turn after adding new initiative scores to
-   *                                               keep the turn on the same Combatant.
+   * keep the turn on the same Combatant.
    */
   async smartRerollInitiative({
     excludeAlreadyRolled = false,
@@ -108,7 +104,7 @@ export class OSECombat extends foundry.documents.Combat {
         continue;
       }
 
-      const roll = new Roll(OSECombat.GROUP_FORMULA);
+      const roll = new Roll(LBBCombat.GROUP_FORMULA);
       await roll.evaluate();
       updates.push({ _id: group.id, initiative: roll.total });
 
@@ -117,9 +113,9 @@ export class OSECombat extends foundry.documents.Combat {
       // Construct chat message data
       const messageData = {
         speaker: {
-          alias: game.i18n.localize("OSE.Initiative"),
+          alias: game.i18n.localize("LBB.Initiative"),
         },
-        flavor: game.i18n.format("OSE.roll.initiative", {
+        flavor: game.i18n.format("LBB.roll.initiative", {
           group: foundry.utils.escapeHTML(group.name),
         }),
         flags: { "core.initiativeRoll": true },
@@ -192,17 +188,20 @@ export class OSECombat extends foundry.documents.Combat {
     if (context?.round) {
       // Further processing when rounds other than round 0 end (start combat).
       switch (this.#rerollBehavior) {
-        case "reset":
+        case "reset": {
           await this.resetAll();
           break;
+        }
 
-        case "reroll":
+        case "reroll": {
           await this.smartRerollInitiative();
           break;
+        }
 
         case "keep":
-        default:
+        default: {
           break;
+        }
       }
       await this.resetActions();
     }
@@ -228,7 +227,6 @@ export class OSECombat extends foundry.documents.Combat {
 
   /**
    * Activate the given combatant within the combat.
-   *
    * @param {number} turn - The turn number of the combatant to activate.
    */
   async activateCombatant(turn: number) {
@@ -241,11 +239,10 @@ export class OSECombat extends foundry.documents.Combat {
    * Assign a combatant to a group, creating the group if it doesn't exist.
    * This method prevents multiple groups being created due to the async nature
    * of Foundry VTT.
-   *
-   * @param {OSECombatant} combatant - The combatant to assign to the group.
+   * @param {LBBCombatant} combatant - The combatant to assign to the group.
    * @param {string} groupName - The name of the group to assign the combatant to.
    */
-  async assignGroup(combatant: OSECombatant, groupName: string) {
+  async assignGroup(combatant: LBBCombatant, groupName: string) {
     if (!groupName) {
       return;
     }
@@ -269,8 +266,7 @@ export class OSECombat extends foundry.documents.Combat {
 
   /**
    * Determine which group each combatant should be added to, or if a new group should be created.
-   *
-   * @returns {Map<string, { combatants: OSECombatant[], expanded: boolean }>}
+   * @returns {Map<string, { combatants: LBBCombatant[], expanded: boolean }>}
    */
   async createGroups() {
     for (const combatant of this.combatants) {
@@ -289,7 +285,7 @@ export class OSECombat extends foundry.documents.Combat {
    * Prompts to set the combatant groups.
    */
   setCombatantGroups() {
-    new OSECombatGroupSelector().render(true, { focus: true });
+    new LBBCombatGroupSelector().render(true, { focus: true });
   }
 
   /** @override */
@@ -303,7 +299,7 @@ export class OSECombat extends foundry.documents.Combat {
 
     // If still tied, sort by group name if available
     if (a.group?.name && b.group?.name && a.group?.name !== b.group?.name) {
-      const colorsKeys = Object.keys(OSECombat.GROUPS);
+      const colorsKeys = Object.keys(LBBCombat.GROUPS);
       const indexA = colorsKeys.indexOf(a.group.name);
       const indexB = colorsKeys.indexOf(b.group.name);
 

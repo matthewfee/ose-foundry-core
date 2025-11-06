@@ -1,4 +1,4 @@
-export class OSECombatant extends Combatant {
+export class LBBCombatant extends Combatant {
   static INITIATIVE_VALUE_SLOWED = -789;
 
   static INITIATIVE_VALUE_DEFEATED = -790;
@@ -31,8 +31,8 @@ export class OSECombatant extends Combatant {
 
   getInitiativeRoll(formula: string) {
     let term = formula || CONFIG.Combat.initiative.formula;
-    if (this.isSlow) term = `${OSECombatant.INITIATIVE_VALUE_SLOWED}`;
-    if (this.isDefeated) term = `${OSECombatant.INITIATIVE_VALUE_DEFEATED}`;
+    if (this.isSlow) term = `${LBBCombatant.INITIATIVE_VALUE_SLOWED}`;
+    if (this.isDefeated) term = `${LBBCombatant.INITIATIVE_VALUE_DEFEATED}`;
     const rollData = this.actor?.getRollData() || {};
     return new Roll(term, rollData);
   }
@@ -47,7 +47,6 @@ export class OSECombatant extends Combatant {
 
   /**
    * Assign this combatant to a group.
-   *
    * @param {string} group - The name of the group to assign this combatant to. If empty, the group will be automatically determined.
    */
   async assignGroup(group: string) {
@@ -64,7 +63,6 @@ export class OSECombatant extends Combatant {
 
   /**
    * Key for the group to which this combatant should belong.
-   *
    * @returns {string} - The group key for this combatant.
    */
   get groupRaw(): string {
@@ -78,14 +76,21 @@ export class OSECombatant extends Combatant {
     }
 
     switch (this.token?.disposition) {
-      case -1:
+      case -1: {
         return "red";
-      case 0:
+      }
+
+      case 0: {
         return "purple";
-      case 1:
+      }
+
+      case 1: {
         return "green";
-      default:
+      }
+
+      default: {
         return "white";
+      }
     }
   }
 }

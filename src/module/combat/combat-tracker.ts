@@ -1,9 +1,8 @@
-import { OSE } from "../config";
-import { OSECombat } from "./combat";
-import { OSECombatant } from "./combatant";
+import { LBB } from "../config";
+import { LBBCombat } from "./combat";
+import { LBBCombatant } from "./combatant";
 
-
-export default class OSECombatTracker extends foundry.applications.sidebar.tabs
+export default class LBBCombatTracker extends foundry.applications.sidebar.tabs
   .CombatTracker {
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
@@ -11,8 +10,8 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
     actions: {
       ...foundry.applications.sidebar.tabs.CombatTracker.DEFAULT_OPTIONS
         .actions,
-      casting: OSECombatTracker.#onCombatantControl,
-      retreat: OSECombatTracker.#onCombatantControl,
+      casting: LBBCombatTracker.#onCombatantControl,
+      retreat: LBBCombatTracker.#onCombatantControl,
     },
   };
 
@@ -22,7 +21,7 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
     context.turns?.forEach((turn) => {
       const combatant = game.combat.combatants.get(turn.id);
       turn.isSlowed =
-        turn.initiative === `${OSECombatant.INITIATIVE_VALUE_SLOWED}`;
+        turn.initiative === `${LBBCombatant.INITIATIVE_VALUE_SLOWED}`;
       turn.isCasting = !!combatant.getFlag(game.system.id, "prepareSpell");
       turn.isRetreating = !!combatant.getFlag(game.system.id, "moveInCombat");
       turn.isOwnedByUser = !!combatant.actor?.isOwner;
@@ -38,7 +37,6 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
 
   /**
    * Handle performing some action for an individual combatant.
-   *
    * @param {PointerEvent} event - The triggering event.
    * @param {HTMLElement} target - The action target element.
    * @protected
@@ -51,13 +49,15 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
     const combatant = this.viewed.combatants.get(combatantId);
     const action = btn.dataset.control || btn.dataset.action;
     switch (action) {
-      case "casting":
-        await this.#toggleFlag(combatant as OSECombatant, "prepareSpell");
+      case "casting": {
+        await this.#toggleFlag(combatant as LBBCombatant, "prepareSpell");
         return super._onCombatantControl(event, target);
+      }
 
-      case "retreat":
-        await this.#toggleFlag(combatant as OSECombatant, "moveInCombat");
+      case "retreat": {
+        await this.#toggleFlag(combatant as LBBCombatant, "moveInCombat");
         return super._onCombatantControl(event, target);
+      }
     }
     return super._onCombatantControl(event, target);
   }
@@ -67,26 +67,24 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
     super._configureRenderOptions(options);
 
     // Replace the tracker template
-    this.constructor.PARTS.tracker.template = `${OSE.systemPath()}/templates/sidebar/combat-tracker-combatant.hbs`;
+    this.constructor.PARTS.tracker.template = `${LBB.systemPath()}/templates/sidebar/combat-tracker-combatant.hbs`;
 
     return options;
   }
 
   /**
    * Toggle a boolean flag value on the combatant.
-   *
-   * @param {OSECombatant} combatant - The combatant to toggle the flag on.
+   * @param {LBBCombatant} combatant - The combatant to toggle the flag on.
    * @param {string} flag - The flag name to toggle.
    * @private
    */
-  async #toggleFlag(combatant: OSECombatant, flag: string) {
+  async #toggleFlag(combatant: LBBCombatant, flag: string) {
     const isActive = !!combatant.getFlag(game.system.id, flag);
     await combatant.setFlag(game.system.id, flag, !isActive);
   }
 
   /**
    * Get context menu entries for Combatants in the tracker.
-   *
    * @returns {ContextMenuEntry[]}
    * @protected
    */
@@ -94,12 +92,12 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
     const options = super._getEntryContextOptions();
     return [
       {
-        name: game.i18n.localize("OSE.combat.SetCombatantAsActive"),
+        name: game.i18n.localize("LBB.combat.SetCombatantAsActive"),
         icon: '<i class="fas fa-star-of-life"></i>',
         callback: (li: HTMLElement) => {
           const { combatantId } = li.dataset;
           const turnToActivate = this.viewed.turns.findIndex(
-            (t: OSECombatant) => t.id === combatantId
+            (t: LBBCombatant) => t.id === combatantId
           );
           this.viewed.activateCombatant(turnToActivate);
         },
@@ -110,7 +108,6 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
 
   /**
    * Adjust initiative tracker to group combatants.
-   *
    * @param {HTMLElement} html - The combat tracker being rendered.
    */
   async renderGroups(html: HTMLElement) {
@@ -125,7 +122,7 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
       ".combat-tracker-header .control-buttons"
     );
     if (headerButtonContainer) {
-      // Replace the buttons with the OSE versions
+      // Replace the buttons with the LBB versions
       const reRollButton = document.createElement("button");
       reRollButton.type = "button";
       reRollButton.classList.add(
@@ -137,8 +134,8 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
         "fa-dice"
       );
       reRollButton.dataset.action = "smartRerollInitiative";
-      reRollButton.dataset.tooltip = game.i18n.localize("OSE.Reroll");
-      reRollButton.ariaLabel = game.i18n.localize("OSE.Reroll");
+      reRollButton.dataset.tooltip = game.i18n.localize("LBB.Reroll");
+      reRollButton.ariaLabel = game.i18n.localize("LBB.Reroll");
 
       const setCombatantGroupsButton = document.createElement("button");
       setCombatantGroupsButton.type = "button";
@@ -152,10 +149,10 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
       );
       setCombatantGroupsButton.dataset.action = "setCombatantGroups";
       setCombatantGroupsButton.dataset.tooltip = game.i18n.localize(
-        "OSE.combat.SetCombatantGroups"
+        "LBB.combat.SetCombatantGroups"
       );
       setCombatantGroupsButton.ariaLabel = game.i18n.localize(
-        "OSE.combat.SetCombatantGroups"
+        "LBB.combat.SetCombatantGroups"
       );
 
       headerButtonContainer.replaceChildren(
@@ -172,11 +169,9 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
 
       const children =
         list?.querySelectorAll(
-          [
-            ...combatantGroup.members.map(
-              (c: OSECombatant) => `[data-combatant-id="${c?.id}"]`
-            ),
-          ].join(", ")
+          combatantGroup.members
+            .map((c: LBBCombatant) => `[data-combatant-id="${c?.id}"]`)
+            .join(", ")
         ) || [];
       if (children.length === 0) {
         continue;
@@ -215,7 +210,7 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs
       nameStrong.append(
         " ",
         game.i18n.localize(
-          label === "slow" ? "OSE.items.Slow" : `OSE.colors.${label}`
+          label === "slow" ? "LBB.items.Slow" : `LBB.colors.${label}`
         )
       );
 

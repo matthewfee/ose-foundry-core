@@ -36,7 +36,7 @@ const registerFVTTModuleAPIs = () => {
       CURRENCIES: [
         {
           type: "item",
-          name: "OSE.items.gp.long",
+          name: "LBB.items.gp.long",
           img: "systems/ose/assets/gold.png",
           abbreviation: "{#}GP",
           data: {

@@ -3,14 +3,18 @@
  */
 // eslint-disable-next-line prettier/prettier, import/no-cycle
 import { QuenchMethods } from "../../e2e";
-import { rollSpecificNumber, trashChat, waitForInput } from "../../e2e/testUtils";
+import {
+  rollSpecificNumber,
+  trashChat,
+  waitForInput,
+} from "../../e2e/testUtils";
 import { functionsForTesting } from "../helpers-treasure";
 
 const { drawTreasure, rollTreasure } = functionsForTesting;
 
 export const key = "ose.helpers.treasure";
 export const options = {
-  displayName: "OSE: Helpers: Treasure",
+  displayName: "LBB: Helpers: Treasure",
 };
 
 const createMockTable = async () =>

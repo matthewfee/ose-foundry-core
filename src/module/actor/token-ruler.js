@@ -1,4 +1,5 @@
-export default class TokenRulerOSE extends foundry.canvas.placeables.tokens.TokenRuler {
+export default class TokenRulerLBB extends foundry.canvas.placeables.tokens
+  .TokenRuler {
   /** @override */
   _getGridHighlightStyle(waypoint, offset) {
     const style = super._getGridHighlightStyle(waypoint, offset);

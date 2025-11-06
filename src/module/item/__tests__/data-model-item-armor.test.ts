@@ -6,7 +6,7 @@ import { QuenchMethods } from "../../../e2e";
 import OseDataModelArmor from "../data-model-armor";
 
 export const key = "ose.item.datamodel.armor";
-export const options = { displayName: "OSE: Item: Data Model: Armor" };
+export const options = { displayName: "LBB: Item: Data Model: Armor" };
 
 export default ({ describe, it, expect }: QuenchMethods) => {
   describe("ArmorTypes", () => {
@@ -16,16 +16,16 @@ export default ({ describe, it, expect }: QuenchMethods) => {
       expect(Object.keys(dataTypes).length).equal(4);
     });
     it("Has unarmored", () => {
-      expect(dataTypes.unarmored).equal("OSE.armor.unarmored");
+      expect(dataTypes.unarmored).equal("LBB.armor.unarmored");
     });
     it("Has light", () => {
-      expect(dataTypes.light).equal("OSE.armor.light");
+      expect(dataTypes.light).equal("LBB.armor.light");
     });
     it("Has heavy", () => {
-      expect(dataTypes.heavy).equal("OSE.armor.heavy");
+      expect(dataTypes.heavy).equal("LBB.armor.heavy");
     });
     it("Has shield", () => {
-      expect(dataTypes.shield).equal("OSE.armor.shield");
+      expect(dataTypes.shield).equal("LBB.armor.shield");
     });
   });
 
@@ -62,7 +62,7 @@ export default ({ describe, it, expect }: QuenchMethods) => {
       expect(Object.keys(item.autoTags[0]).length).equal(2);
     });
     it("By default return light armor", () => {
-      expect(item.autoTags[0].label).equal("OSE.armor.light");
+      expect(item.autoTags[0].label).equal("LBB.armor.light");
     });
     it("By default return tshirt icon", () => {
       expect(item.autoTags[0].icon).equal("fa-tshirt");

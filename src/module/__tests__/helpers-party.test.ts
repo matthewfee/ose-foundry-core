@@ -15,7 +15,7 @@ import OsePartySheet from "../party/party-sheet";
 
 export const key = "ose.helpers.party";
 export const options = {
-  displayName: "OSE: Helpers: Party",
+  displayName: "LBB: Helpers: Party",
 };
 
 /* MOCKING HELPERS */

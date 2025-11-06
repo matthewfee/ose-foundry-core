@@ -1,7 +1,7 @@
 /**
  * @file The base class we use for Character and Monster sheets. Shared behavior goes here!
  */
-import OSE from "../config";
+import LBB from "../config";
 import OseEntityTweaks from "../dialog/entity-tweaks";
 import skipRollDialogCheck from "../helpers-behaviour";
 
@@ -38,7 +38,7 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
       this.actor.testUserPermission(game.user, "OBSERVER") === true;
 
     data.config = {
-      ...CONFIG.OSE,
+      ...CONFIG.LBB,
       ascendingAC: game.settings.get(game.system.id, "ascendingAC"),
       initiative: game.settings.get(game.system.id, "initiative") !== "group",
       encumbrance: game.settings.get(game.system.id, "encumbranceOption"),
@@ -49,8 +49,8 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
     data.isNew = this.actor.isNew();
 
     data.encumbranceTemplate =
-      OSE.encumbrance?.templateEncumbranceBar ||
-      `${OSE.systemPath()}/templates/actors/partials/character-encumbrance.html`;
+      LBB.encumbrance?.templateEncumbranceBar ||
+      `${LBB.systemPath()}/templates/actors/partials/character-encumbrance.html`;
 
     return data;
   }
@@ -397,7 +397,9 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
     if (!alreadyExistsInContainer) {
       const newList = [...target.system.itemIds, latestItem.id];
       await target.update({ system: { itemIds: newList } });
-      await latestItem.update({ system: { containerId: target.id, equipped: false } });
+      await latestItem.update({
+        system: { containerId: target.id, equipped: false },
+      });
     }
   }
 
@@ -445,28 +447,30 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
       }, {}),
     };
     const dlg = await foundry.applications.handlebars.renderTemplate(
-      `${OSE.systemPath()}/templates/items/entity-create.html`,
+      `${LBB.systemPath()}/templates/items/entity-create.html`,
       templateData
     );
     // Create Dialog window
     return new Promise((resolve) => {
       new foundry.applications.api.DialogV2({
-        window: { title: game.i18n.localize("OSE.dialog.createItem") },
+        window: { title: game.i18n.localize("LBB.dialog.createItem") },
         content: dlg,
         buttons: [
           {
             action: "ok",
-            label: game.i18n.localize("OSE.Ok"),
+            label: game.i18n.localize("LBB.Ok"),
             icon: "fas fa-check",
             default: true,
             callback: (event, button, html) => {
-              resolve(new foundry.applications.ux.FormDataExtended(button.form).object);
+              resolve(
+                new foundry.applications.ux.FormDataExtended(button.form).object
+              );
             },
           },
           {
             action: "cancel",
             icon: "fas fa-times",
-            label: game.i18n.localize("OSE.Cancel"),
+            label: game.i18n.localize("LBB.Cancel"),
             callback: () => {},
           },
         ],
@@ -573,7 +577,6 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
 
   /**
    * Extend and override the sheet header buttons
-   *
    * @override
    */
   _getHeaderButtons() {
@@ -584,7 +587,7 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
     if (this.options.editable && canConfigure) {
       buttons = [
         {
-          label: game.i18n.localize("OSE.dialog.tweaks"),
+          label: game.i18n.localize("LBB.dialog.tweaks"),
           class: "configure-actor",
           icon: "fas fa-code",
           onclick: (event) => this._onConfigureActor(event),
@@ -653,9 +656,9 @@ export default class OseActorSheet extends foundry.appv1.sheets.ActorSheet {
 
       foundry.applications.api.DialogV2.confirm({
         window: {
-          title: game.i18n.localize("OSE.dialog.deleteItem"),
+          title: game.i18n.localize("LBB.dialog.deleteItem"),
         },
-        content: game.i18n.format("OSE.dialog.confirmDeleteItem", {
+        content: game.i18n.format("LBB.dialog.confirmDeleteItem", {
           name: item.name,
         }),
         yes: {

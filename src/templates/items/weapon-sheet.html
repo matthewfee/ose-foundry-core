@@ -8,7 +8,7 @@
         </h1>
         <div class="details">
           <div class="form-group">
-            <label title="{{localize 'OSE.items.Cost'}}"
+            <label title="{{localize 'LBB.items.Cost'}}"
               ><i class="fas fa-circle"></i
             ></label>
             <div class="form-fields">
@@ -22,7 +22,7 @@
           </div>
           {{#unless (eq @root.config.encumbrance 'itembased')}}
           <div class="form-group">
-            <label title="{{localize 'OSE.items.WeightLong'}}"
+            <label title="{{localize 'LBB.items.WeightLong'}}"
               ><i class="fas fa-weight-hanging"></i
             ></label>
             <div class="form-fields">
@@ -36,7 +36,10 @@
           </div>
           {{else}}
           <div class="form-group">
-            <label data-tooltip aria-label="{{localize 'OSE.items.ItemBasedEncumbranceLong'}}">
+            <label
+              data-tooltip
+              aria-label="{{localize 'LBB.items.ItemBasedEncumbranceLong'}}"
+            >
               <i class="fas fa-weight-hanging"></i>
             </label>
             <div class="form-fields">
@@ -69,13 +72,13 @@
             <input
               type="text"
               data-action="add-tag"
-              title="{{localize 'OSE.items.typeTag'}}"
-              placeholder="{{localize 'OSE.items.enterTag'}}"
+              title="{{localize 'LBB.items.typeTag'}}"
+              placeholder="{{localize 'LBB.items.enterTag'}}"
             />
           </div>
         </div>
         <div class="form-group block-input">
-          <label>{{localize 'OSE.items.Damage'}}</label>
+          <label>{{localize 'LBB.items.Damage'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -86,8 +89,8 @@
           </div>
         </div>
         <div class="form-group">
-          <label title="{{localize 'OSE.items.AtkBonus'}}"
-            >{{localize 'OSE.items.Bonus'}}</label
+          <label title="{{localize 'LBB.items.AtkBonus'}}"
+            >{{localize 'LBB.items.Bonus'}}</label
           >
           <div class="form-fields">
             <input
@@ -100,13 +103,13 @@
         </div>
         <div class="form-group attack-type">
           <a
-            title="{{localize 'OSE.items.Melee'}}"
+            title="{{localize 'LBB.items.Melee'}}"
             class="melee-toggle {{#if
             system.melee}}active{{/if}}"
             ><i class="fas fa-fist-raised"></i
           ></a>
           <a
-            title="{{localize 'OSE.items.Missile'}}"
+            title="{{localize 'LBB.items.Missile'}}"
             class="missile-toggle
             {{#if system.missile}}active{{/if}}"
             ><i class="fas fa-bullseye"></i
@@ -114,7 +117,7 @@
         </div>
         {{#if system.missile}}
         <div class="form-group block-input">
-          <label>{{localize 'OSE.items.Range'}}</label>
+          <label>{{localize 'LBB.items.Range'}}</label>
           <div class="form-fields range">
             <input
               type="text"
@@ -140,7 +143,7 @@
         </div>
         {{/if}}
         <div class="form-group">
-          <label>{{localize 'OSE.spells.Save'}}</label>
+          <label>{{localize 'LBB.spells.Save'}}</label>
           <div class="form-fields">
             <select name="system.save">
               <option value=""></option>
@@ -149,7 +152,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.Slow'}}</label>
+          <label>{{localize 'LBB.items.Slow'}}</label>
           <div class="form-fields">
             <input
               type="checkbox"
@@ -162,14 +165,8 @@
         </div>
       </div>
       <div class="description weapon-editor">
-        {{editor enriched.description
-          target="system.description"
-          button=true
-          owner=owner
-          editable=editable
-          async=true
-          engine="prosemirror"
-        }}
+        {{editor enriched.description target="system.description" button=true
+        owner=owner editable=editable async=true engine="prosemirror" }}
       </div>
     </div>
   </section>

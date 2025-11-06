@@ -10,7 +10,7 @@ declare global {
   }
 
   interface CONFIG {
-    OSE: OseConfig;
+    LBB: OseConfig;
   }
 
   interface Game {

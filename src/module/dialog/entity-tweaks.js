@@ -1,13 +1,13 @@
 /**
  * @file An application used to manage Actor configuration.
  */
-import OSE from "../config";
+import LBB from "../config";
 
 export default class OseEntityTweaks extends FormApplication {
   static get defaultOptions() {
     const options = super.defaultOptions;
     options.classes = ["sheet-tweaks"];
-    options.template = `${OSE.systemPath()}/templates/actors/dialogs/tweaks-dialog.html`;
+    options.template = `${LBB.systemPath()}/templates/actors/dialogs/tweaks-dialog.html`;
     options.width = 380;
     return options;
   }
@@ -16,19 +16,17 @@ export default class OseEntityTweaks extends FormApplication {
 
   /**
    * Add the Entity name into the window title
-   *
    * @type {string}
    * @returns {string} - The app title
    */
   get title() {
-    return `${this.object.name}: ${game.i18n.localize("OSE.dialog.tweaks")}`;
+    return `${this.object.name}: ${game.i18n.localize("LBB.dialog.tweaks")}`;
   }
 
   /* -------------------------------------------- */
 
   /**
    * Construct and return the data object used to render the HTML template for this form application.
-   *
    * @returns {object} - The template data
    */
   getData() {
@@ -38,7 +36,7 @@ export default class OseEntityTweaks extends FormApplication {
     }
     data.user = game.user;
     data.config = {
-      ...CONFIG.OSE,
+      ...CONFIG.LBB,
       ascendingAC: game.settings.get(game.system.id, "ascendingAC"),
     };
     return data;
@@ -53,7 +51,6 @@ export default class OseEntityTweaks extends FormApplication {
 
   /**
    * This method is called upon form submission after form data is validated
-   *
    * @param {Event} event - The initial triggering submission event
    * @param {object} formData - The object of validated form data with which to update the object
    * @private
@@ -67,7 +64,7 @@ export default class OseEntityTweaks extends FormApplication {
     // so that the default value is used.
     const encumbranceMax = "system.encumbrance.max";
     if (
-      CONFIG.OSE.encumbrance.type === "itembased" &&
+      CONFIG.LBB.encumbrance.type === "itembased" &&
       (formData[encumbranceMax] === this.object.system.encumbrance.defaultMax ||
         formData[encumbranceMax] ===
           this.object.system.encumbrance.alternateMax)

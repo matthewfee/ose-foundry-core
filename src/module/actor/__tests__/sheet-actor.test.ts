@@ -2,6 +2,8 @@
  * @file Contains tests for Actor Sheet.
  */
 // eslint-disable-next-line import/no-cycle
+import OseItem from "../../item/entity";
+
 import { QuenchMethods } from "../../../e2e";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import {
@@ -20,13 +22,12 @@ import {
   trashChat,
   waitForInput,
 } from "../../../e2e/testUtils";
-import OseItem from "../../item/entity";
 import OseActorSheet from "../actor-sheet";
 import OseActor from "../entity";
 
 export const key = "ose.actor.sheet";
 export const options = {
-  displayName: "OSE: Actor: Sheet",
+  displayName: "LBB: Actor: Sheet",
   preSelected: true,
 };
 
@@ -758,7 +759,7 @@ export default ({
       // Verification
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `<h2>${game.i18n.format("OSE.roll.attacksWith", {
+        `<h2>${game.i18n.format("LBB.roll.attacksWith", {
           name: "New Actor Test Weapon",
         })}</h2>`
       );
@@ -781,7 +782,7 @@ export default ({
       // Verification
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `<h2>${game.i18n.format("OSE.roll.attacksWith", {
+        `<h2>${game.i18n.format("LBB.roll.attacksWith", {
           name: "New Actor Test Weapon",
         })}</h2>`
       );
@@ -828,7 +829,7 @@ export default ({
       // Verification
       expect(game.messages?.size).equal(1);
       expect(game.messages?.contents[0].content).contain(
-        `<h2>${game.i18n.format("OSE.roll.formula", {
+        `<h2>${game.i18n.format("LBB.roll.formula", {
           label: "New Actor Test Ability",
         })}</h2>`
       );
@@ -887,8 +888,8 @@ export default ({
           await clickSave(save);
           expect(game.messages?.size).equal(1);
           expect(game.messages?.contents[0].content).contain(
-            game.i18n.format("OSE.roll.save", {
-              save: game.i18n.localize(`OSE.saves.${save}.long`),
+            game.i18n.format("LBB.roll.save", {
+              save: game.i18n.localize(`LBB.saves.${save}.long`),
             })
           );
         });
@@ -915,8 +916,8 @@ export default ({
           await clickSave(save);
           expect(game.messages?.size).equal(1);
           expect(game.messages?.contents[0].content).contain(
-            game.i18n.format("OSE.roll.save", {
-              save: game.i18n.localize(`OSE.saves.${save}.long`),
+            game.i18n.format("LBB.roll.save", {
+              save: game.i18n.localize(`LBB.saves.${save}.long`),
             })
           );
         });
@@ -955,7 +956,7 @@ export default ({
         await clickAttack(attackClass);
         expect(game.messages?.size).equal(1);
         expect(game.messages?.contents[0].content).contain(
-          game.i18n.format("OSE.roll.attacks", { name: actor?.name })
+          game.i18n.format("LBB.roll.attacks", { name: actor?.name })
         );
         await trashChat();
       });
@@ -1315,14 +1316,20 @@ export default ({
   describe("_onConfigureActor(event)", () => {
     for (const actorType of ["character", "monster"]) {
       it(`Entity Tweaks renders for ${actorType}`, async () => {
-        const actor = await createMockActorKey(actorType, {}, `${key} ${actorType}`);
+        const actor = await createMockActorKey(
+          actorType,
+          {},
+          `${key} ${actorType}`
+        );
         await actor?.sheet?.render(true);
         // Wait for sheet to render - the header buttons are not available for the first 500ms
         await delay(600);
 
         document
           .querySelector(
-            `#OseActorSheet${actorType.capitalize()}-Actor-${actor?.id} .configure-actor`
+            `#OseActorSheet${actorType.capitalize()}-Actor-${
+              actor?.id
+            } .configure-actor`
           )
           ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
         await waitForInput();

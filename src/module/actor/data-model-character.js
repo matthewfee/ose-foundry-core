@@ -11,12 +11,13 @@ const getItemsOfActorOfType = (actor, filterType, filterFn = null) =>
     .filter(({ type }) => type === filterType)
     .filter(filterFn || (() => true));
 
-export default class OseDataModelCharacter extends foundry.abstract.TypeDataModel {
+export default class OseDataModelCharacter extends foundry.abstract
+  .TypeDataModel {
   prepareDerivedData() {
     this.scores = new OseDataModelCharacterScores(this.scores);
 
     // eslint-disable-next-line new-cap
-    this.encumbrance = new CONFIG.OSE.encumbrance(
+    this.encumbrance = new CONFIG.LBB.encumbrance(
       this.encumbrance.max,
       [...this.parent.items],
       {
@@ -65,7 +66,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       details: new ObjectField(),
       ac: new ObjectField(),
       aac: new ObjectField(),
-      encumbrance: CONFIG.OSE.encumbrance.defineSchema(),
+      encumbrance: CONFIG.LBB.encumbrance.defineSchema(),
       movement: new ObjectField(),
       config: new ObjectField(),
       initiative: new SchemaField({

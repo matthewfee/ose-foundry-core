@@ -5,7 +5,7 @@ import OseDataModelCharacterEncumbrance, {
   CharacterEncumbrance,
 } from "./data-model-character-encumbrance";
 
-// import { OSE } from '../../config';
+// import { LBB } from '../../config';
 
 /**
  * @todo Add template path for encumbrance bar
@@ -27,7 +27,7 @@ export default class OseDataModelCharacterEncumbranceComplete
   /**
    * The human-readable label for this encumbrance scheme
    */
-  static localizedLabel = "OSE.Setting.EncumbranceComplete";
+  static localizedLabel = "LBB.Setting.EncumbranceComplete";
 
   #weight;
 

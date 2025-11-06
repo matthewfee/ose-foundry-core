@@ -23,13 +23,13 @@
             <input
               type="text"
               data-action="add-tag"
-              title="{{localize 'OSE.items.typeTag'}}"
-              placeholder="{{localize 'OSE.items.enterTag'}}"
+              title="{{localize 'LBB.items.typeTag'}}"
+              placeholder="{{localize 'LBB.items.enterTag'}}"
             />
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.Quantity'}}</label>
+          <label>{{localize 'LBB.items.Quantity'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -45,7 +45,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.Treasure'}}</label>
+          <label>{{localize 'LBB.items.Treasure'}}</label>
           <div class="form-fields">
             <input
               type="checkbox"
@@ -58,7 +58,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label>{{localize 'OSE.items.Cost'}}</label>
+          <label>{{localize 'LBB.items.Cost'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -70,7 +70,7 @@
         </div>
         {{#unless (eq @root.config.encumbrance 'itembased')}}
         <div class="form-group">
-          <label>{{localize 'OSE.items.Weight'}}</label>
+          <label>{{localize 'LBB.items.Weight'}}</label>
           <div class="form-fields">
             <input
               type="text"
@@ -82,8 +82,11 @@
         </div>
         {{else}}
         <div class="form-group">
-          <label data-tooltip aria-label="{{localize 'OSE.items.ItemBasedEncumbranceLong'}}">
-            {{localize 'OSE.items.ItemBasedEncumbrance'}}
+          <label
+            data-tooltip
+            aria-label="{{localize 'LBB.items.ItemBasedEncumbranceLong'}}"
+          >
+            {{localize 'LBB.items.ItemBasedEncumbrance'}}
           </label>
           <div class="form-fields">
             <input
@@ -97,14 +100,8 @@
         {{/unless}}
       </div>
       <div class="description weapon-editor">
-        {{editor enriched.description
-          target="system.description"
-          button=true
-          owner=owner
-          editable=editable
-          async=true
-          engine="prosemirror"
-        }}
+        {{editor enriched.description target="system.description" button=true
+        owner=owner editable=editable async=true engine="prosemirror" }}
       </div>
     </div>
   </section>

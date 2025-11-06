@@ -11,7 +11,7 @@ import EncumbranceItemBased from "../data-model-character-encumbrance-item-based
 
 export const key = "ose.actor.datamodel.character.encumbrance";
 export const options = {
-  displayName: "OSE: Actor: Data Model: Character Encumbrance",
+  displayName: "LBB: Actor: Data Model: Character Encumbrance",
 };
 
 const toPct = (value: number, max: number) =>

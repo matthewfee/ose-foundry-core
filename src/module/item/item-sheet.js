@@ -1,7 +1,7 @@
 /**
  * @file The system-level sheet for items of any type
  */
-import OSE from "../config";
+import LBB from "../config";
 
 /**
  * Extend the basic ItemSheet with some very simple modifications
@@ -9,7 +9,6 @@ import OSE from "../config";
 export default class OseItemSheet extends foundry.appv1.sheets.ItemSheet {
   /**
    * Extend and override the default options used by the Simple Item Sheet
-   *
    * @returns {object}
    */
   static get defaultOptions() {
@@ -32,28 +31,28 @@ export default class OseItemSheet extends foundry.appv1.sheets.ItemSheet {
 
   /** @override */
   get template() {
-    const path = `${OSE.systemPath()}/templates/items`;
+    const path = `${LBB.systemPath()}/templates/items`;
     return `${path}/${this.item.type}-sheet.html`;
   }
 
   /**
    * Prepare data for rendering the Item sheet
    * The prepared data object contains both the actor data as well as additional sheet options
-   *
    * @returns {object} Data for the Handlebars template
    */
   async getData() {
     const { data } = super.getData();
     data.editable = this.document.sheet.isEditable;
     data.config = {
-      ...CONFIG.OSE,
+      ...CONFIG.LBB,
       encumbrance: game.settings.get(game.system.id, "encumbranceOption"),
     };
     data.enriched = {
-      description: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-        this.item.system?.description || "",
-        { async: true }
-      ),
+      description:
+        await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+          this.item.system?.description || "",
+          { async: true }
+        ),
     };
     return data;
   }
@@ -62,7 +61,6 @@ export default class OseItemSheet extends foundry.appv1.sheets.ItemSheet {
 
   /**
    * Activate event listeners using the prepared sheet HTML
-   *
    * @param {JQuery} html - The prepared HTML object ready to be rendered into the DOM
    */
   activateListeners(html) {

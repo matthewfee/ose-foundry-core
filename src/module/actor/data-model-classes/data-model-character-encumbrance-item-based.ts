@@ -71,7 +71,7 @@ export default class OseDataModelCharacterEncumbranceItemBased
   /**
    * The human-readable label for this encumbrance scheme
    */
-  static localizedLabel = "OSE.Setting.EncumbranceItemBased";
+  static localizedLabel = "LBB.Setting.EncumbranceItemBased";
 
   #weight;
 

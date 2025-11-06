@@ -6,7 +6,7 @@ import OseDataModelCharacterSpells from "../data-model-character-spells";
 
 export const key = "ose.actor.datamodel.character.spells";
 export const options = {
-  displayName: "OSE: Actor: Data Model: Character Spells",
+  displayName: "LBB: Actor: Data Model: Character Spells",
 };
 
 const createMockSpell = (lvl: number, spellOptions?: any): Item =>

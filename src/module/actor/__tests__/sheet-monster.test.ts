@@ -17,7 +17,7 @@ import {
 import OseActorSheetMonster from "../monster-sheet";
 
 export const key = "ose.actor.sheet.monster";
-export const options = { displayName: "OSE: Actor: Sheet: Monster" };
+export const options = { displayName: "LBB: Actor: Sheet: Monster" };
 
 export default ({ describe, it, expect, after, before }: QuenchMethods) => {
   const orginalCtrlSetting = game.settings.get(
@@ -227,7 +227,7 @@ export default ({ describe, it, expect, after, before }: QuenchMethods) => {
   });
 
   describe("_cycleAttackPatterns(event)", () => {
-    const colors = Object.keys(CONFIG.OSE.colors);
+    const colors = Object.keys(CONFIG.LBB.colors);
     colors.push("transparent");
 
     before(async () => {

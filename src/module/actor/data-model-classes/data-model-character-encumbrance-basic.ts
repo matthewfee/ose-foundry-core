@@ -5,7 +5,7 @@ import OseDataModelCharacterEncumbrance, {
   CharacterEncumbrance,
 } from "./data-model-character-encumbrance";
 
-// import { OSE } from '../../config';
+// import { LBB } from '../../config';
 
 /**
  * A set of options for configuring the
@@ -35,7 +35,7 @@ export default class OseDataModelCharacterEncumbranceBasic
   /**
    * The human-readable label for this encumbrance scheme
    */
-  static localizedLabel = "OSE.Setting.EncumbranceBasic";
+  static localizedLabel = "LBB.Setting.EncumbranceBasic";
 
   /**
    * The base value for the amount of treasure that slows a character down

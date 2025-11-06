@@ -13,7 +13,7 @@ import OseCharacterModifiers from "../character-modifiers";
 
 export const key = "ose.actor.sheet.character.dialog.modifiers";
 export const options = {
-  displayName: "OSE: Actor: Dialog Sheet: Character Modifiers",
+  displayName: "LBB: Actor: Dialog Sheet: Character Modifiers",
 };
 
 const createMockActor = async (type: string, data: object = {}) =>

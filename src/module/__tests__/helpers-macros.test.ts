@@ -23,7 +23,7 @@ import {
 import { createOseMacro, rollItemMacro } from "../helpers-macros";
 
 export const key = "ose.helpers.macro";
-export const options = { displayName: "OSE: Helpers: Macro" };
+export const options = { displayName: "LBB: Helpers: Macro" };
 
 /* MOCKING HELPERS */
 const createMockActor = async (type: string, data: object = {}) =>
@@ -89,7 +89,7 @@ export default ({
       const notification = await createOseMacro(data, macroSlot);
       expect(objectIsNotification(notification)).equal(true);
       expect(notification.message).equal(
-        game.i18n.localize("OSE.warn.macrosNotAnItem")
+        game.i18n.localize("LBB.warn.macrosNotAnItem")
       );
       await actor?.delete();
     });
@@ -102,7 +102,7 @@ export default ({
       const notification = await createOseMacro(data, macroSlot);
       expect(objectIsNotification(notification)).equal(true);
       expect(notification.message).equal(
-        game.i18n.localize("OSE.warn.macrosOnlyForOwnedItems")
+        game.i18n.localize("LBB.warn.macrosOnlyForOwnedItems")
       );
       await actor?.delete();
       await worldItem?.delete();
@@ -156,7 +156,7 @@ export default ({
       );
       expect(objectIsNotification(notification)).equal(true);
       expect(notification.message).equal(
-        game.i18n.localize("OSE.warn.macrosNoTokenOwnedInScene")
+        game.i18n.localize("LBB.warn.macrosNoTokenOwnedInScene")
       );
       await actor?.delete();
     });
@@ -175,7 +175,7 @@ export default ({
       );
       expect(objectIsNotification(notification)).equal(true);
       expect(notification.message).equal(
-        game.i18n.localize("OSE.warn.macrosNoTokenOwnedInScene")
+        game.i18n.localize("LBB.warn.macrosNoTokenOwnedInScene")
       );
       await actor?.delete();
       await scene?.delete();
@@ -211,7 +211,7 @@ export default ({
       expect(getActiveNotifications().map((li) => li?.textContent?.trim()))
         .to.be.an("array")
         .that.includes(
-          game.i18n.format("OSE.warn.moreThanOneItemWithName", {
+          game.i18n.format("LBB.warn.moreThanOneItemWithName", {
             actorName: actor?.name,
             itemName: `New Actor Test ${type.capitalize()}`,
           })
@@ -240,7 +240,7 @@ export default ({
       expect(objectIsNotification(notification)).equal(true);
       expect(notification.type).equal("error");
       expect(notification.message).equal(
-        game.i18n.format("OSE.error.noItemWithName", {
+        game.i18n.format("LBB.error.noItemWithName", {
           actorName: actor?.name,
           itemName: `New Actor Test ${type.capitalize()}`,
         })
